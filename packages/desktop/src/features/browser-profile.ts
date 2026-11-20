@@ -1,11 +1,40 @@
-import { readdirSync } from "node:fs";
+import { readdir } from "node:fs/promises";
 import path from "node:path";
-import {
-  getHostBrowserProxyPartition,
-  isHostBrowserProxyPartition,
-} from "./browser-proxy/partition.js";
 
 export const PASEO_BROWSER_PROFILE_PARTITION = "persist:paseo-browser";
+const NAMED_SLUG = /^(?=.{1,48}$)[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export function isNamedBrowserSlug(slug: string, shared: boolean): boolean {
+  return NAMED_SLUG.test(slug) && (shared ? slug !== "default" : !slug.startsWith("ws-"));
+}
+
+function isScopedDirectory(name: string): boolean {
+  if (name.startsWith("paseo-shared-")) return isNamedBrowserSlug(name.slice(13), true);
+  const project = /^paseo-project-[0-9a-f]{32}-(.+)$/.exec(name);
+  return (
+    project !== null &&
+    (isNamedBrowserSlug(project[1], false) || /^ws-[0-9a-f]{32}$/.test(project[1]))
+  );
+}
+
+export function isPaseoBrowserPartition(partition: unknown): partition is string {
+  return (
+    partition === PASEO_BROWSER_PROFILE_PARTITION ||
+    (typeof partition === "string" &&
+      partition.startsWith("persist:") &&
+      isScopedDirectory(partition.slice("persist:".length)))
+  );
+}
+
+export async function listBrowserPartitionDirectories(userData: string): Promise<string[]> {
+  try {
+    const entries = await readdir(path.join(userData, "Partitions"), { withFileTypes: true });
+    return entries.filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return [];
+    throw error;
+  }
+}
+
 const LEGACY_BROWSER_ID_PATTERN =
   /^(?:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|\d{13,}-[0-9a-f]+)$/i;
 const MAX_LEGACY_BROWSER_PROFILES = 1000;
@@ -42,8 +71,7 @@ interface BrowserProfileWebContents extends BrowserProfileGuest {
 }
 
 interface ListBrowserProfileGuestsInput {
-  profileSession?: object;
-  profileSessions?: Iterable<object>;
+  profileSessions: ReadonlySet<object>;
   webContents: BrowserProfileWebContents[];
 }
 
@@ -57,7 +85,7 @@ interface ElectronSessions {
   fromPartition(partition: string): BrowserProfileSession;
 }
 
-export function getPaseoBrowserProfileSession(sessions: ElectronSessions): BrowserProfileSession {
+function getPaseoBrowserProfileSession(sessions: ElectronSessions): BrowserProfileSession {
   return sessions.fromPartition(PASEO_BROWSER_PROFILE_PARTITION);
 }
 
@@ -115,29 +143,26 @@ export function listDiskHostBrowserProxyPartitions(userDataDir: string): string[
 export function getPaseoBrowserProfileSessions(
   sessions: ElectronSessions,
   legacyBrowserIds: string[],
-  hostPartitions: readonly string[] = [],
+  directories: string[],
 ): [BrowserProfileSession, ...BrowserProfileSession[]] {
-  const localSession = getPaseoBrowserProfileSession(sessions);
-  const seenPartitions = new Set<string>([PASEO_BROWSER_PROFILE_PARTITION]);
-  const extraSessions: BrowserProfileSession[] = [];
-
-  for (const partition of hostPartitions) {
-    if (isHostBrowserProxyPartition(partition) && !seenPartitions.has(partition)) {
-      seenPartitions.add(partition);
-      extraSessions.push(sessions.fromPartition(partition));
-    }
-  }
-
   // COMPAT(browserProfile): added in v0.1.108; remove after 2027-01-15.
-  for (const browserId of legacyBrowserIds) {
-    const partition = `${PASEO_BROWSER_PROFILE_PARTITION}-${browserId}`;
-    if (!seenPartitions.has(partition)) {
-      seenPartitions.add(partition);
-      extraSessions.push(sessions.fromPartition(partition));
-    }
+  // Include per-tab profiles whose saved browser record no longer exists.
+  const legacyPrefix = "paseo-browser-";
+  const legacyIds = new Set(legacyBrowserIds);
+  for (const name of directories) {
+    const id = name.slice(legacyPrefix.length);
+    if (name.startsWith(legacyPrefix) && LEGACY_BROWSER_ID_PATTERN.test(id)) legacyIds.add(id);
   }
-
-  return [localSession, ...extraSessions];
+  return [
+    getPaseoBrowserProfileSession(sessions),
+    ...directories
+      .filter((name) => isScopedDirectory(name))
+      .map((name) => sessions.fromPartition(`persist:${name}`)),
+    // COMPAT(browserProfile): added in v0.1.108; remove after 2027-01-15.
+    ...Array.from(legacyIds, (browserId) =>
+      sessions.fromPartition(`${PASEO_BROWSER_PROFILE_PARTITION}-${browserId}`),
+    ),
+  ];
 }
 
 export function getLegacyPaseoBrowserProfileSession(
@@ -161,7 +186,7 @@ export function listPaseoBrowserProfileGuests(
     (contents) =>
       !contents.isDestroyed() &&
       (contents.getType() === "webview" || contents.getType() === "window") &&
-      allowedSessions.has(contents.session),
+      input.profileSessions.has(contents.session),
   );
 }
 
