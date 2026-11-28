@@ -6,7 +6,6 @@ import {
   clearPaseoBrowserProfile,
   getLegacyPaseoBrowserProfileSession,
   getPaseoBrowserProfileSessions,
-  listDiskHostBrowserProxyPartitions,
   listPaseoBrowserProfileGuests,
   listBrowserPartitionDirectories,
 } from "./browser-profile.js";
@@ -109,46 +108,11 @@ describe("listPaseoBrowserProfileGuests", () => {
     const foreignGuest = new FakeWebContents(4, {}, "webview");
 
     const guests = listPaseoBrowserProfileGuests({
-      profileSessions: [localSession, hostSession],
+      profileSessions: new Set([localSession, hostSession]),
       webContents: [localGuest, hostGuest, hostPopup, foreignGuest],
     });
 
     expect(guests).toEqual([localGuest, hostGuest, hostPopup]);
-  });
-});
-
-describe("host browser proxy partitions cleanup", () => {
-  test("discovers persisted host proxy partitions from userData and includes them in profile sessions", () => {
-    const tmpDir = mkdtempSync(path.join(os.tmpdir(), "paseo-profile-test-"));
-    try {
-      const diskPartition = getHostBrowserProxyPartition("disk-host");
-      const dirName = diskPartition.replace(/^persist:/, "");
-      mkdirSync(path.join(tmpDir, "Partitions", dirName), { recursive: true });
-      mkdirSync(path.join(tmpDir, "Partitions", "paseo-browser"), { recursive: true });
-      mkdirSync(path.join(tmpDir, "Partitions", "unrelated-partition"), { recursive: true });
-
-      expect(listDiskHostBrowserProxyPartitions(tmpDir)).toEqual([diskPartition]);
-
-      const derived = readHostBrowserProxyPartitions(["runtime-host", diskPartition, "", 42]);
-      const expectedRuntimePartition = getHostBrowserProxyPartition("runtime-host");
-      expect(derived).toEqual([expectedRuntimePartition, diskPartition]);
-
-      const requested: string[] = [];
-      getPaseoBrowserProfileSessions(
-        {
-          fromPartition: (partition) => {
-            requested.push(partition);
-            return new FakeProfileSession();
-          },
-        },
-        [],
-        [...derived, diskPartition, "persist:foreign"],
-      );
-
-      expect(requested).toEqual(["persist:paseo-browser", expectedRuntimePartition, diskPartition]);
-    } finally {
-      rmSync(tmpDir, { recursive: true, force: true });
-    }
   });
 });
 
@@ -313,7 +277,11 @@ describe("clearPaseoBrowserProfile", () => {
 test("disk discovery includes closed named, automatic and old per-tab sessions", async () => {
   const directory = await mkdtemp(path.join(os.tmpdir(), "browser-partitions-"));
   const project = "paseo-project-" + "a".repeat(32);
+  const host = getHostBrowserProxyPartition("remote-host");
+  const work = getHostBrowserProxyPartition("remote-host", "persist:paseo-shared-work");
   const names = [
+    host.slice("persist:".length),
+    work.slice("persist:".length),
     "paseo-shared-work",
     project + "-customer",
     project + "-ws-" + "b".repeat(32),

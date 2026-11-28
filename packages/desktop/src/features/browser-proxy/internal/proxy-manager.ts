@@ -1,3 +1,4 @@
+import { isLocalBrowserPartition } from "../../browser-profile.js";
 import net, { type AddressInfo, type Server, type Socket } from "node:net";
 import { getHostBrowserProxyPartition, isHostBrowserProxyPartition } from "./partition.js";
 import { createOsSocketOwnerVerifier, type SocketOwnerVerifier } from "./socket-owner.js";
@@ -23,6 +24,7 @@ export interface BrowserProxyStatusSnapshot {
   status: BrowserProxyStatus;
   error: string | null;
   socksPort: number | null;
+  profilePartitions?: Record<string, string>;
 }
 
 export interface BrowserProxySessionLike {
@@ -57,6 +59,7 @@ export interface EnsureHostProxyInput {
 }
 
 export interface BrowserProxyManager {
+  prepareHostProfile(serverId: string, localPartition: string): Promise<string>;
   ensureHostProxy(input: EnsureHostProxyInput): Promise<BrowserProxyStatusSnapshot>;
   updateHostProxyTarget(input: { serverId: string; target: BrowserProxyTarget }): void;
   getHostProxyStatus(serverId: string): BrowserProxyStatusSnapshot | null;
@@ -70,12 +73,13 @@ export interface BrowserProxyManager {
 interface HostProxyEntry {
   readonly serverId: string;
   readonly partition: string;
+  readonly profilePartitions: Map<string, string>;
+  readonly configuredProfiles: Map<string, Promise<string>>;
   target: BrowserProxyTarget;
   status: BrowserProxyStatus;
   error: string | null;
   socksServer: Server | null;
   socksPort: number | null;
-  session: BrowserProxySessionLike | null;
   sessionConfigured: boolean;
   mux: TunnelMuxClient | null;
   connectPromise: Promise<TunnelMuxClient> | null;
@@ -119,7 +123,7 @@ function formatError(error: unknown): string {
 function isExpectedResolvedProxy(resolved: string, socksPort: number): boolean {
   const normalized = resolved.trim().toUpperCase();
   const expected = `SOCKS5 127.0.0.1:${socksPort}`;
-  return normalized.includes(expected);
+  return normalized === expected;
 }
 
 export function createBrowserProxyManager(deps: BrowserProxyManagerDeps): BrowserProxyManager {
@@ -137,6 +141,7 @@ export function createBrowserProxyManager(deps: BrowserProxyManagerDeps): Browse
     return {
       serverId: entry.serverId,
       partition: entry.partition,
+      profilePartitions: Object.fromEntries(entry.profilePartitions),
       status: entry.status,
       error: entry.error,
       // Only expose socksPort once Chromium's session proxy has been configured and
@@ -193,12 +198,8 @@ export function createBrowserProxyManager(deps: BrowserProxyManagerDeps): Browse
     return address.port;
   }
 
-  async function ensureSessionConfigured(entry: HostProxyEntry, socksPort: number): Promise<void> {
-    if (entry.sessionConfigured && entry.session) {
-      return;
-    }
-
-    const hostSession = deps.getSessionForPartition(entry.partition);
+  async function configureSession(entry: HostProxyEntry, partition: string, socksPort: number) {
+    const hostSession = deps.getSessionForPartition(partition);
     await hostSession.setProxy({
       mode: "fixed_servers",
       proxyRules: `socks5://127.0.0.1:${socksPort}`,
@@ -221,11 +222,33 @@ export function createBrowserProxyManager(deps: BrowserProxyManagerDeps): Browse
       );
     }
 
-    entry.session = hostSession;
-    entry.sessionConfigured = true;
-    allowedPartitions.add(entry.partition);
-    knownPartitions.add(entry.partition);
+    if (entry.disposed) throw new Error("Host browser proxy was disposed");
+    allowedPartitions.add(partition);
+    knownPartitions.add(partition);
     proxiedSessions.add(hostSession);
+  }
+
+  async function prepareHostProfile(serverId: string, localPartition: string): Promise<string> {
+    if (!isLocalBrowserPartition(localPartition)) throw new Error("Invalid browser profile");
+    const entry = entriesByServerId.get(serverId.trim());
+    if (!entry?.sessionConfigured || entry.socksPort === null)
+      throw new Error("Host browser proxy has not been verified");
+    const partition = getHostBrowserProxyPartition(serverId, localPartition);
+    if (partition === entry.partition) return partition;
+    const pending = entry.configuredProfiles.get(partition);
+    if (pending) return pending;
+    const configuring = configureSession(entry, partition, entry.socksPort)
+      .then(() => {
+        entry.profilePartitions.set(localPartition, partition);
+        deps.onStatusChange?.(snapshotOf(entry));
+        return partition;
+      })
+      .catch((error: unknown) => {
+        entry.configuredProfiles.delete(partition);
+        throw error;
+      });
+    entry.configuredProfiles.set(partition, configuring);
+    return configuring;
   }
 
   async function ensureTunnelConnected(entry: HostProxyEntry): Promise<TunnelMuxClient> {
@@ -389,12 +412,13 @@ export function createBrowserProxyManager(deps: BrowserProxyManagerDeps): Browse
     const entry: HostProxyEntry = {
       serverId,
       partition,
+      profilePartitions: new Map(),
+      configuredProfiles: new Map(),
       target,
       status: "idle",
       error: null,
       socksServer: null,
       socksPort: null,
-      session: null,
       sessionConfigured: false,
       mux: null,
       connectPromise: null,
@@ -429,7 +453,10 @@ export function createBrowserProxyManager(deps: BrowserProxyManagerDeps): Browse
         }
         const socksPort = await ensureSocksServer(entry);
         await ensureTunnelConnected(entry);
-        await ensureSessionConfigured(entry, socksPort);
+        if (!entry.sessionConfigured) {
+          await configureSession(entry, entry.partition, socksPort);
+          entry.sessionConfigured = true;
+        }
         setEntryStatus(entry, "ready", null);
         return snapshotOf(entry);
       } catch (error) {
@@ -486,6 +513,8 @@ export function createBrowserProxyManager(deps: BrowserProxyManagerDeps): Browse
     entry.disposed = true;
     entriesByServerId.delete(entry.serverId);
     allowedPartitions.delete(entry.partition);
+    for (const partition of entry.configuredProfiles.keys()) allowedPartitions.delete(partition);
+    await Promise.allSettled(entry.configuredProfiles.values());
 
     entry.mux?.close();
     entry.mux = null;
@@ -517,6 +546,7 @@ export function createBrowserProxyManager(deps: BrowserProxyManagerDeps): Browse
   }
 
   return {
+    prepareHostProfile,
     ensureHostProxy,
     updateHostProxyTarget,
     getHostProxyStatus,

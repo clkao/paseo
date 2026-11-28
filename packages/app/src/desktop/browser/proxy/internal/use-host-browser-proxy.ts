@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { getIsElectron } from "@/constants/platform";
-import { getDesktopHost, type DesktopBrowserProxyStatus } from "@/desktop/host";
+import { type DesktopBrowserProxyStatus } from "@/desktop/host";
 import { resolveBrowserRoutingMode, type BrowserRoutingMode } from "@/desktop/browser/store";
 import { useHostRuntimeSnapshot, useHosts } from "@/runtime/host-runtime";
 import { useSessionStore } from "@/stores/session-store";
@@ -10,6 +10,7 @@ import {
   getCachedBrowserProxyStatus,
   installBrowserProxyRendererBridge,
   subscribeBrowserProxyStatus,
+  verifiedProfilePartition,
 } from "./bridge";
 import { classifyHostBrowserRouting } from "./classify";
 
@@ -123,15 +124,13 @@ export function resolveBrowserProxyPaneState(input: {
   ensureError: string | null;
   onRetry: () => void;
 }): BrowserProxyPaneState {
-  const {
-    routing,
-    effectiveRoutingMode,
-    localPartition,
-    hostLabel,
-    proxyStatusSnapshot,
-    ensureError,
-    onRetry,
-  } = input;
+  const { routing, effectiveRoutingMode, localPartition, hostLabel, ensureError, onRetry } = input;
+  const verified = verifiedProfilePartition(input.proxyStatusSnapshot, localPartition);
+  const proxyStatusSnapshot = input.proxyStatusSnapshot && {
+    ...input.proxyStatusSnapshot,
+    partition: verified ?? "",
+    socksPort: verified ? input.proxyStatusSnapshot.socksPort : null,
+  };
 
   if (routing.kind === "local" || effectiveRoutingMode === "local") {
     return {
@@ -187,8 +186,9 @@ export function resolveBrowserProxyPaneState(input: {
 export function useHostBrowserProxy(input: {
   serverId: string;
   routingMode?: BrowserRoutingMode;
+  localPartition: string | undefined;
 }): BrowserProxyPaneState {
-  const { serverId, routingMode } = input;
+  const { serverId, routingMode, localPartition } = input;
   const hosts = useHosts();
   const host = useMemo(
     () => hosts.find((entry) => entry.serverId === serverId) ?? null,
@@ -244,7 +244,12 @@ export function useHostBrowserProxy(input: {
   }, []);
 
   useEffect(() => {
-    if (!getIsElectron() || effectiveRoutingMode !== "host" || !supportedTarget) {
+    if (
+      !getIsElectron() ||
+      effectiveRoutingMode !== "host" ||
+      !supportedTarget ||
+      !localPartition
+    ) {
       setEnsureError(null);
       return;
     }
@@ -255,6 +260,7 @@ export function useHostBrowserProxy(input: {
 
     void ensureHostBrowserProxy({
       serverId,
+      localPartition,
       target: supportedTarget,
       forceReconnect: retryCounter > 0,
     })
@@ -277,13 +283,12 @@ export function useHostBrowserProxy(input: {
     };
     // targetKey serializes supportedTarget deterministically.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [effectiveRoutingMode, retryCounter, serverId, targetKey]);
+  }, [effectiveRoutingMode, localPartition, retryCounter, serverId, targetKey]);
 
-  const localPartition = getDesktopHost()?.browser?.profilePartition ?? "persist:paseo-browser";
   return resolveBrowserProxyPaneState({
     routing,
     effectiveRoutingMode,
-    localPartition,
+    localPartition: localPartition ?? "",
     hostLabel,
     proxyStatusSnapshot,
     ensureError,

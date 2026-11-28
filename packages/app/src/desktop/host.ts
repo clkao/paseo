@@ -147,6 +147,43 @@ export interface DesktopAttachedBrowserRegistration {
   webContentsId: number;
 }
 
+export type DesktopBrowserProxyTarget =
+  | {
+      type: "directTcp";
+      endpoint: string;
+      useTls?: boolean;
+    }
+  | {
+      type: "remoteSsh";
+      host: string;
+      sshPort?: number;
+      daemonPort?: number;
+    }
+  | {
+      type: "relay";
+      serverId: string;
+      relayEndpoint: string;
+      useTls?: boolean;
+      daemonPublicKeyB64: string;
+      minimumSecurityMode?: "protected";
+    };
+
+export type DesktopBrowserProxyStatus = "idle" | "connecting" | "ready" | "reconnecting" | "error";
+
+export interface DesktopBrowserProxyStatusSnapshot {
+  serverId: string;
+  partition: string;
+  status: DesktopBrowserProxyStatus;
+  error: string | null;
+  socksPort: number | null;
+  profilePartitions?: Record<string, string>;
+}
+
+export interface DesktopBrowserProxyTicketRequestEvent {
+  requestId: string;
+  serverId: string;
+}
+
 export type BrowserProfileGroup = { serverId: string; projectId: string } | null;
 export interface BrowserProfileEntry {
   group: BrowserProfileGroup;
@@ -177,6 +214,23 @@ export interface DesktopBrowserBridge {
   focus?: (browserId: string) => Promise<boolean>;
   openDevTools?: (browserId: string) => Promise<unknown>;
   clearProfile?: () => Promise<void>;
+  ensureHostProxy?: (input: {
+    serverId: string;
+    target: DesktopBrowserProxyTarget;
+    forceReconnect?: boolean;
+    localPartition?: string;
+  }) => Promise<DesktopBrowserProxyStatusSnapshot>;
+  updateHostProxyTarget?: (input: {
+    serverId: string;
+    target: DesktopBrowserProxyTarget;
+  }) => Promise<void>;
+  getHostProxyStatus?: (serverId: string) => Promise<DesktopBrowserProxyStatusSnapshot | null>;
+  releaseHostProxy?: (serverId: string) => Promise<void>;
+  deliverProxyTicket?: (input: {
+    requestId: string;
+    ticket?: string;
+    error?: string;
+  }) => Promise<void>;
   executeAutomationCommand?: (
     request: BrowserAutomationExecuteRequest,
   ) => Promise<BrowserAutomationExecuteResponse["payload"]>;

@@ -2723,7 +2723,7 @@ export const fr: TranslationResources = {
         title: "Données du navigateur",
         siteData: "Cookies et données des sites",
         description:
-          "Les onglets du même profil partagent les connexions et les données des sites.",
+          "Les onglets partagent les connexions et les données des sites lorsqu’ils utilisent le même profil et le même routage.",
         clear: "Effacer les données du navigateur",
         clearing: "Effacement…",
         confirmTitle: "Effacer les données du navigateur ?",

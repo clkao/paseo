@@ -66,7 +66,7 @@ export function useBrowserTabProfile(input: {
   return {
     selected,
     automatic,
-    partition: selected ? partition : undefined,
+    partition: browserHydrated && projectId && selected ? partition : undefined,
     unavailable:
       (browserHydrated && !hasRecord) || (workspacesHydrated && !projectId) || stored === "invalid",
   };

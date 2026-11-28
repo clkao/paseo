@@ -2721,7 +2721,8 @@ export const es: TranslationResources = {
       browserData: {
         title: "Datos del navegador",
         siteData: "Cookies y datos de sitios",
-        description: "Las pestañas con el mismo perfil comparten sesiones y datos de sitios.",
+        description:
+          "Las pestañas comparten sesiones y datos de sitios cuando usan el mismo perfil y la misma ruta.",
         clear: "Borrar datos del navegador",
         clearing: "Borrando...",
         confirmTitle: "¿Borrar los datos del navegador?",

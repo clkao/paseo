@@ -2674,7 +2674,8 @@ export const ko: TranslationResources = {
       browserData: {
         title: "브라우저 데이터",
         siteData: "쿠키 및 사이트 데이터",
-        description: "같은 프로필을 사용하는 탭은 로그인 정보와 사이트 데이터를 공유합니다.",
+        description:
+          "같은 프로필과 같은 연결 경로를 사용하는 탭은 로그인 정보와 사이트 데이터를 공유합니다.",
         clear: "브라우저 데이터 지우기",
         clearing: "삭제 중...",
         confirmTitle: "브라우저 데이터를 삭제하시겠습니까?",

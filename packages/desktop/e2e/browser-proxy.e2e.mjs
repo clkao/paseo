@@ -557,6 +557,8 @@ async function readGuestState(page, filter) {
     const webviews = [...document.querySelectorAll("webview")];
     const matching = webviews.find((wv) => {
       const part = wv.getAttribute("partition") ?? "";
+      if (criteria.browserId && wv.getAttribute("data-paseo-browser-id") !== criteria.browserId)
+        return false;
       if (criteria.exactPartition) return part === criteria.exactPartition;
       if (criteria.partitionPrefix) return part.startsWith(criteria.partitionPrefix);
       return true;
@@ -574,10 +576,12 @@ async function readGuestState(page, filter) {
         heading: document.getElementById("heading")?.textContent ?? null,
         wsResult: document.getElementById("ws-result")?.textContent ?? null,
         marker: localStorage.getItem("partition_marker"),
+        cookie: document.cookie,
       }))()`);
       return {
         found: true,
         partition: matching.getAttribute("partition"),
+        browserId: matching.getAttribute("data-paseo-browser-id"),
         ...state,
       };
     } catch (error) {
@@ -590,7 +594,7 @@ async function readGuestState(page, filter) {
   }, filter);
 }
 
-async function openNewBrowserTabAndNavigate(page, url) {
+async function openNewBrowserTabAndNavigate(page, url, { profile, unavailable = false } = {}) {
   // Click the visible workspace "+" new-tab button inside the active workspace pane
   const newTabBtn = page
     .getByRole("button", { name: "New tab", exact: true })
@@ -606,6 +610,18 @@ async function openNewBrowserTabAndNavigate(page, url) {
   await expect(browserOption).toBeVisible({ timeout: 15_000 });
   await browserOption.click();
 
+  if (!unavailable) {
+    const picker = page.getByTestId("browser-profile-picker").and(page.locator(":visible")).first();
+    await expect(picker).toBeVisible();
+    if (profile) {
+      await picker.click();
+      await page
+        .getByRole("group", { name: "Shared", exact: true })
+        .getByText(profile, { exact: true })
+        .click();
+      await expect(picker).toContainText("Shared › " + profile);
+    }
+  }
   const urlInput = page.getByLabel("Browser URL").and(page.locator(":visible")).first();
   await expect(urlInput).toBeVisible({ timeout: 30_000 });
   await urlInput.click();
@@ -885,10 +901,13 @@ async function main() {
       partitionPrefix: "persist:paseo-browser-host-",
     });
     assert(
-      /^persist:paseo-browser-host-[0-9a-f]{16}$/.test(hostGuest.partition),
+      /^persist:paseo-browser-host-[0-9a-f]{16}-profile-[0-9a-f]{32}$/.test(hostGuest.partition),
       `Expected deterministic host proxy partition, got ${hostGuest.partition}`,
     );
 
+    const label = page.getByTestId("browser-profile-label").and(page.locator(":visible")).first();
+    await expect(label).toContainText("Remote Proxy Workspace");
+    const profileLabel = await label.textContent();
     // Prove traffic genuinely traversed a dedicated secondary E2EE binary tunnel
     // WebSocket on the relay bridge (connection #1 is control; connection #2 is tunnel!).
     const remoteRelayStats = relayBridge.getStats("e2e-remote-host");
@@ -910,7 +929,9 @@ async function main() {
       const wv = [...document.querySelectorAll("webview")].find((el) =>
         (el.getAttribute("partition") ?? "").startsWith("persist:paseo-browser-host-"),
       );
-      await wv.executeJavaScript('localStorage.setItem("partition_marker", "from-host-partition")');
+      await wv.executeJavaScript(
+        'localStorage.setItem("partition_marker", "from-host-partition"); document.cookie="account=Alice; Path=/"',
+      );
     });
 
     await page.screenshot({ path: path.join(artifactDir, "01-proxied-host-loaded.png") });
@@ -926,13 +947,14 @@ async function main() {
     );
 
     await expect
-      .poll(async () => await readGuestState(page, { exactPartition: "persist:paseo-browser" }), {
+      .poll(async () => await readGuestState(page, { browserId: hostGuest.browserId }), {
         timeout: 30_000,
         intervals: [250, 500, 1000],
       })
       .toMatchObject({
         found: true,
-        partition: "persist:paseo-browser",
+        partition: expect.stringMatching(/^persist:paseo-project-[0-9a-f]{32}-ws-[0-9a-f]{32}$/),
+        cookie: "",
         heading: "Proxied HTTP OK",
         wsResult: "WS_OK:ack:hello-tunnel",
         marker: null,
@@ -940,6 +962,7 @@ async function main() {
 
     await page.screenshot({ path: path.join(artifactDir, "02-toggled-local.png") });
 
+    await expect(label).toHaveText(profileLabel);
     // Toggle back to <host>
     await routingPill.click();
     await expect(routingPill).toHaveAttribute(
@@ -962,6 +985,46 @@ async function main() {
       });
 
     // -------------------------------------------------------------------------
+    await expect(label).toHaveText(profileLabel);
+    expect((await readGuestState(page, { exactPartition: hostGuest.partition })).cookie).toBe(
+      "account=Alice",
+    );
+
+    await openNewBrowserTabAndNavigate(page, targetUrl, { profile: "default" });
+    const upstreamPartition = hostGuest.partition.split("-profile-")[0];
+    await expect
+      .poll(() => readGuestState(page, { exactPartition: upstreamPartition }))
+      .toMatchObject({
+        heading: "Proxied HTTP OK",
+        wsResult: "WS_OK:ack:hello-tunnel",
+        cookie: "",
+        marker: null,
+      });
+    await expect(label).toHaveText("Shared › default");
+    await page
+      .locator(`webview[partition="${upstreamPartition}"]`)
+      .evaluate((view) =>
+        view.executeJavaScript(
+          'localStorage.setItem("partition_marker","second"); document.cookie="account=Bob; Path=/"',
+        ),
+      );
+    expect((await readGuestState(page, { exactPartition: upstreamPartition })).cookie).toBe(
+      "account=Bob",
+    );
+    expect((await readGuestState(page, { exactPartition: hostGuest.partition })).cookie).toBe(
+      "account=Alice",
+    );
+    await page.evaluate(() => window.paseoDesktop.browser.clearProfile());
+    for (const partition of [upstreamPartition, hostGuest.partition]) {
+      await expect
+        .poll(() => readGuestState(page, { exactPartition: partition }))
+        .toMatchObject({
+          heading: "Proxied HTTP OK",
+          cookie: "",
+          marker: null,
+        });
+    }
+
     // 3. Old daemon without features.networkTunnel fails closed + Browse locally
     // -------------------------------------------------------------------------
     const oldWsButton = page
@@ -972,7 +1035,7 @@ async function main() {
     await expect(oldWsButton).toBeVisible({ timeout: timeoutMs });
     await oldWsButton.click();
 
-    await openNewBrowserTabAndNavigate(page, targetUrl);
+    await openNewBrowserTabAndNavigate(page, targetUrl, { unavailable: true });
 
     const statusPanel = page
       .getByTestId("browser-proxy-status")
@@ -1013,13 +1076,13 @@ async function main() {
       { timeout: 15_000 },
     );
     await expect
-      .poll(async () => await readGuestState(page, { exactPartition: "persist:paseo-browser" }), {
+      .poll(async () => await readGuestState(page, { partitionPrefix: "persist:paseo-project-" }), {
         timeout: 30_000,
         intervals: [250, 500, 1000],
       })
       .toMatchObject({
         found: true,
-        partition: "persist:paseo-browser",
+        partition: expect.stringMatching(/^persist:paseo-project-[0-9a-f]{32}-ws-[0-9a-f]{32}$/),
         heading: "Proxied HTTP OK",
       });
 

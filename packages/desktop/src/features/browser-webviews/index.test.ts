@@ -50,6 +50,15 @@ describe("browser webview attachment", () => {
   test("accepts only allowed URLs on the shared profile or registered host proxy partitions", () => {
     const hostPartition = getHostBrowserProxyPartition("remote-host-a");
     const unregisteredHostPartition = getHostBrowserProxyPartition("remote-host-b");
+    const named = getHostBrowserProxyPartition("remote-host-a", "persist:paseo-shared-work");
+    expect(isPaseoBrowserWebviewAttach({ src: "about:blank", partition: named })).toBe(false);
+    expect(
+      isPaseoBrowserWebviewAttach({
+        src: "about:blank",
+        partition: named,
+        isAllowedHostPartition: (p) => p === named,
+      }),
+    ).toBe(true);
     const isAllowedHostPartition = (partition: string) => partition === hostPartition;
 
     expect(
@@ -90,7 +99,7 @@ describe("browser webview attachment", () => {
   });
 
   test("registers a guest attached to an allowed host proxy session", () => {
-    const localSession = {};
+    const partition = getHostBrowserProxyPartition("remote-host", "persist:paseo-shared-work");
     const proxiedSession = {};
     const renderer = new FakeRenderer(9);
     const guest = new FakeBrowserGuest(901, renderer, proxiedSession);
@@ -100,8 +109,9 @@ describe("browser webview attachment", () => {
       workspaceId: "workspace-remote",
       webContentsId: guest.id,
       sender: renderer,
-      profileSession: localSession,
-      isAllowedSession: (session) => session === proxiedSession,
+      partition,
+      sessionFromPartition: () => proxiedSession,
+      isAllowedHostPartition: (name) => name === partition,
       findWebContents: () => guest,
     });
 

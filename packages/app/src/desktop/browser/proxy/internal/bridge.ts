@@ -34,7 +34,8 @@ function setCachedStatus(snapshot: DesktopBrowserProxyStatusSnapshot): void {
     existing.status === snapshot.status &&
     existing.error === snapshot.error &&
     existing.partition === snapshot.partition &&
-    existing.socksPort === snapshot.socksPort
+    existing.socksPort === snapshot.socksPort &&
+    JSON.stringify(existing.profilePartitions) === JSON.stringify(snapshot.profilePartitions)
   ) {
     return;
   }
@@ -198,6 +199,7 @@ export async function ensureHostBrowserProxy(input: {
   target: NonNullable<
     Extract<HostBrowserRouting, { kind: "remote"; support: "supported" }>["target"]
   >;
+  localPartition?: string;
   forceReconnect?: boolean;
 }): Promise<DesktopBrowserProxyStatusSnapshot | null> {
   installBrowserProxyRendererBridge();
@@ -215,6 +217,16 @@ export async function ensureHostBrowserProxy(input: {
   return snapshot;
 }
 
+export function verifiedProfilePartition(
+  snapshot: DesktopBrowserProxyStatusSnapshot | null,
+  localPartition: string | undefined,
+): string | undefined {
+  if (!snapshot || snapshot.socksPort === null || !localPartition) return undefined;
+  return localPartition === "persist:paseo-browser"
+    ? snapshot.partition
+    : snapshot.profilePartitions?.[localPartition];
+}
+
 export type PrepareHostBrowserPartitionResult =
   | { ok: true; partition: string; isRemoteHost: boolean }
   | {
@@ -230,18 +242,9 @@ export type PrepareHostBrowserPartitionResult =
 
 export async function prepareHostBrowserPartition(
   serverId: string,
-  options?: { forceReconnect?: boolean },
+  options: { localPartition: string; forceReconnect?: boolean },
 ): Promise<PrepareHostBrowserPartitionResult> {
-  const desktop = getDesktopHost();
-  const localPartition = desktop?.browser?.profilePartition;
-  if (!localPartition) {
-    return {
-      ok: false,
-      reason: "proxy_error",
-      message: "Electron browser profile bridge is unavailable",
-    };
-  }
-
+  const { localPartition } = options;
   const routing = readHostBrowserRouting(serverId);
   if (routing.kind === "local") {
     return { ok: true, partition: localPartition, isRemoteHost: false };
@@ -280,7 +283,8 @@ export async function prepareHostBrowserPartition(
     const status = await ensureHostBrowserProxy({
       serverId,
       target: routing.target,
-      forceReconnect: options?.forceReconnect,
+      localPartition,
+      forceReconnect: options.forceReconnect,
     });
     if (!status) {
       return {
@@ -289,14 +293,15 @@ export async function prepareHostBrowserPartition(
         message: "Browser proxy bridge is unavailable in this desktop build.",
       };
     }
-    if (status.status !== "ready") {
+    const partition = verifiedProfilePartition(status, localPartition);
+    if (status.status !== "ready" || !partition) {
       return {
         ok: false,
         reason: "proxy_error",
         message: status.error ?? "Unable to connect browser proxy.",
       };
     }
-    return { ok: true, partition: status.partition, isRemoteHost: true };
+    return { ok: true, partition, isRemoteHost: true };
   } catch (error) {
     return {
       ok: false,

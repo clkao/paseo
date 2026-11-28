@@ -2796,7 +2796,8 @@ export const en = {
       browserData: {
         title: "Browser data",
         siteData: "Cookies and site data",
-        description: "Tabs using the same profile share sign-ins and site data.",
+        description:
+          "Tabs share sign-ins and site data when they use the same profile on the same route.",
         clear: "Clear browser data",
         clearing: "Clearing...",
         confirmTitle: "Clear browser data?",

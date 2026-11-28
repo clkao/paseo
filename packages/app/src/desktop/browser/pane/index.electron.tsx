@@ -853,7 +853,7 @@ export function BrowserPane({
   const {
     selected: explicit,
     automatic,
-    partition,
+    partition: localPartition,
     unavailable,
   } = useBrowserTabProfile({ browserId, serverId, projectId, workspaceId, workspaceName });
   const catalog = useBrowserProfileCatalog();
@@ -861,8 +861,13 @@ export function BrowserPane({
   const updateBrowser = useBrowserStore((state) => state.updateBrowser);
   const setBrowserViewport = useBrowserStore((state) => state.setBrowserViewport);
   const setBrowserRoutingMode = useBrowserStore((state) => state.setBrowserRoutingMode);
-  const proxyState = useHostBrowserProxy({ serverId, routingMode: browser?.routingMode });
-  const activePartition = proxyState.kind === "ready" ? proxyState.partition : null;
+  const proxyState = useHostBrowserProxy({
+    serverId,
+    routingMode: browser?.routingMode,
+    localPartition,
+  });
+  const partition =
+    !unavailable && localPartition && proxyState.kind === "ready" ? proxyState.partition : null;
   const browserViewport = browser?.viewport ?? RESPONSIVE_BROWSER_VIEWPORT;
   const browserViewportRef = useRef(browserViewport);
   browserViewportRef.current = browserViewport;
@@ -994,7 +999,14 @@ export function BrowserPane({
 
     const host = webviewHostRef.current;
     const clip = webviewClipRef.current;
-    if (!host || !clip || !partition) {
+    if (!partition) {
+      // A parked agent guest can already be registered while the pane resolves its profile.
+      if (localPartition || unavailable) removeResidentBrowserWebview(browserId);
+      webviewRef.current = null;
+      setRegistered(undefined);
+      return;
+    }
+    if (!host || !clip) {
       return;
     }
 
@@ -1005,24 +1017,16 @@ export function BrowserPane({
       currentUrl,
       browserErrorLabelsRef.current,
     );
-    const residentWebview = takeResidentBrowserWebview(browserId) as ElectronWebview | null;
-    if (residentWebview && residentWebview.getAttribute("partition") !== partition) {
-      updateBrowser(browserId, { lastError: t("workspace.browser.profiles.attachFailed") });
-      return;
-    }
-    const webview = residentWebview ?? (document.createElement("webview") as ElectronWebview);
+    const webview = acquirePartitionedWebview({
+      browserId,
+      workspaceId,
+      partition,
+      initialUrl: initialUnsafeNavigationMessage ? "about:blank" : currentUrl,
+    });
     webviewRef.current = webview;
     const onRegistered = () => setRegistered(webview.dataset.registeredPartition);
     onRegistered();
     webview.addEventListener("paseo-profile-registered", onRegistered);
-    if (!residentWebview) {
-      prepareBrowserWebview(webview, {
-        partition,
-        browserId,
-        workspaceId,
-        initialUrl: initialUnsafeNavigationMessage ? "about:blank" : initialUrlRef.current,
-      });
-    }
     releaseResidentBrowserWebview(browserId, webview);
     if (isPresentedRef.current) {
       presentBrowserWebview(browserId, webview, host, clip, browserViewportRef.current);
@@ -1194,7 +1198,7 @@ export function BrowserPane({
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [browserId, onFocusPane, partition]);
+  }, [browserId, onFocusPane, partition, localPartition, unavailable, workspaceId]);
 
   useEffect(() => {
     const webview = webviewRef.current;
@@ -1223,14 +1227,10 @@ export function BrowserPane({
 
   const navigate = useCallback(
     (nextUrl: string) => {
-      if (
-        !nextUrl.trim() ||
-        !webviewRef.current?.isConnected ||
-        !webviewRef.current.dataset.registeredPartition
-      )
-        return;
+      if (!nextUrl.trim()) return;
       const normalizedUrl = normalizeWorkspaceBrowserUrl(nextUrl);
       const webview = webviewRef.current;
+      if (webview && (!webview.isConnected || !webview.dataset.registeredPartition)) return;
       const unsafeNavigationMessage = getUnsafeNavigationMessage(normalizedUrl, browserErrorLabels);
       const previousUrl = browserRef.current?.url ?? initialUrlRef.current;
       if (unsafeNavigationMessage) {

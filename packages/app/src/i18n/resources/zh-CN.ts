@@ -2637,7 +2637,7 @@ export const zhCN: TranslationResources = {
       browserData: {
         title: "浏览器数据",
         siteData: "Cookie 和网站数据",
-        description: "使用同一配置文件的标签页共享登录状态和网站数据。",
+        description: "使用同一配置文件和同一路由的标签页共享登录状态和网站数据。",
         clear: "清除浏览器数据",
         clearing: "正在清除...",
         confirmTitle: "清除浏览器数据？",

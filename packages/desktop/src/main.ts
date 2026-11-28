@@ -66,7 +66,6 @@ import { resolveAppIconPath } from "./features/stamped-icon.js";
 import { setupApplicationMenu } from "./features/menu.js";
 import {
   BROWSER_NEW_TAB_REQUEST_EVENT,
-  buildBrowserPopupWebPreferences,
   decideBrowserWindowOpenRequest,
   getPaseoBrowserIdForWebContents,
   getPaseoBrowserWebContentsForHostWindow,
@@ -87,7 +86,6 @@ import {
   isPaseoBrowserPartition,
   listBrowserPartitionDirectories,
   getPaseoBrowserProfileSessions,
-  listDiskHostBrowserProxyPartitions,
   listPaseoBrowserProfileGuests,
 } from "./features/browser-profile.js";
 import {
@@ -412,6 +410,7 @@ ipcMain.handle("paseo:browser:register-attached", (event, rawInput: unknown) => 
   const registered = registerAttachedPaseoBrowser({
     ...input,
     sender: event.sender,
+    isAllowedHostPartition: browserProxy.manager.isAllowedHostPartition,
     sessionFromPartition: (partition) => session.fromPartition(partition),
     findWebContents: (webContentsId) => webContents.fromId(webContentsId) ?? null,
   });
@@ -533,10 +532,15 @@ ipcMain.handle("paseo:browser:clear-profile", async () => {
   const profileSessions = getPaseoBrowserProfileSessions(
     session,
     await listBrowserPartitionDirectories(app.getPath("userData")),
-    webContents
-      .getAllWebContents()
-      .filter((contents) => getPaseoBrowserIdForWebContents(contents) !== null)
-      .map((contents) => contents.session),
+    [
+      ...browserProxy.manager
+        .listKnownPartitions()
+        .map((partition) => session.fromPartition(partition)),
+      ...webContents
+        .getAllWebContents()
+        .filter((contents) => getPaseoBrowserIdForWebContents(contents) !== null)
+        .map((contents) => contents.session),
+    ],
   );
   const sessionsToReload = new Set(profileSessions);
   await clearPaseoBrowserProfile({

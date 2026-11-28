@@ -1,3 +1,4 @@
+import { isHostBrowserProxyPartition } from "./browser-proxy/partition.js";
 import { readdir } from "node:fs/promises";
 import path from "node:path";
 
@@ -16,12 +17,19 @@ function isScopedDirectory(name: string): boolean {
   );
 }
 
-export function isPaseoBrowserPartition(partition: unknown): partition is string {
+export function isLocalBrowserPartition(partition: unknown): partition is string {
   return (
     partition === PASEO_BROWSER_PROFILE_PARTITION ||
     (typeof partition === "string" &&
       partition.startsWith("persist:") &&
       isScopedDirectory(partition.slice("persist:".length)))
+  );
+}
+
+export function isPaseoBrowserPartition(partition: unknown): partition is string {
+  return (
+    isLocalBrowserPartition(partition) ||
+    (typeof partition === "string" && isHostBrowserProxyPartition(partition))
   );
 }
 
@@ -98,7 +106,10 @@ export function getPaseoBrowserProfileSessions<S extends BrowserProfileSession>(
 ): S[] {
   const result = new Set([sessions.fromPartition(PASEO_BROWSER_PROFILE_PARTITION)]);
   for (const name of directories) {
-    if (isScopedDirectory(name) || isLegacyDirectory(name))
+    if (
+      name !== "paseo-browser" &&
+      (isPaseoBrowserPartition(`persist:${name}`) || isLegacyDirectory(name))
+    )
       result.add(sessions.fromPartition(`persist:${name}`));
   }
   // A new profile's directory may not exist yet while its guest is live.
@@ -120,10 +131,6 @@ export function getLegacyPaseoBrowserProfileSession(
 export function listPaseoBrowserProfileGuests(
   input: ListBrowserProfileGuestsInput,
 ): BrowserProfileGuest[] {
-  const allowedSessions = new Set<object>(input.profileSessions ?? []);
-  if (input.profileSession) {
-    allowedSessions.add(input.profileSession);
-  }
   return input.webContents.filter(
     (contents) =>
       !contents.isDestroyed() &&

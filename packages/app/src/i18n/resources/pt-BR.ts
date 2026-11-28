@@ -2705,7 +2705,8 @@ export const ptBR: TranslationResources = {
       browserData: {
         title: "Dados do navegador",
         siteData: "Cookies e dados de sites",
-        description: "Abas com o mesmo perfil compartilham logins e dados dos sites.",
+        description:
+          "Abas que usam o mesmo perfil e a mesma rota compartilham logins e dados dos sites.",
         clear: "Limpar dados do navegador",
         clearing: "Limpando...",
         confirmTitle: "Limpar dados do navegador?",

@@ -2689,7 +2689,8 @@ export const ja: TranslationResources = {
       browserData: {
         title: "ブラウザーデータ",
         siteData: "Cookie とサイトデータ",
-        description: "同じプロファイルのタブはログイン情報とサイトデータを共有します。",
+        description:
+          "同じプロファイルと同じ接続経路を使うタブは、ログイン情報とサイトデータを共有します。",
         clear: "ブラウザーデータを消去",
         clearing: "消去中...",
         confirmTitle: "ブラウザーデータを消去しますか？",

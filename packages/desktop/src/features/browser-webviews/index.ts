@@ -1,5 +1,6 @@
 import { webContents as allWebContents, type WebContents } from "electron";
-import { isPaseoBrowserPartition } from "../browser-profile.js";
+import { isHostBrowserProxyPartition } from "../browser-proxy/partition.js";
+import { isLocalBrowserPartition } from "../browser-profile.js";
 import {
   BROWSER_NEW_TAB_REQUEST_EVENT,
   buildBrowserPopupWebPreferences,
@@ -38,12 +39,30 @@ interface AttachedBrowserRegistration {
 interface RegisterAttachedBrowserInput extends AttachedBrowserRegistration {
   sender: BrowserWebContentsIdentity;
   partition: string;
+  isAllowedHostPartition?: (partition: string) => boolean;
   sessionFromPartition(partition: string): object;
   findWebContents(webContentsId: number): RegisteredBrowserWebContents | null;
 }
 
-export function isPaseoBrowserWebviewAttach(input: { src?: string; partition?: string }): boolean {
-  return isAllowedBrowserWebviewUrl(input.src) && isPaseoBrowserPartition(input.partition);
+function canUseBrowserPartition(
+  partition: string | undefined,
+  allowed?: (partition: string) => boolean,
+): boolean {
+  return (
+    isLocalBrowserPartition(partition) ||
+    (isHostBrowserProxyPartition(partition) && allowed?.(partition) === true)
+  );
+}
+
+export function isPaseoBrowserWebviewAttach(input: {
+  src?: string;
+  partition?: string;
+  isAllowedHostPartition?: (partition: string) => boolean;
+}): boolean {
+  return (
+    isAllowedBrowserWebviewUrl(input.src) &&
+    canUseBrowserPartition(input.partition, input.isAllowedHostPartition)
+  );
 }
 
 export function listRegisteredPaseoBrowserIds(): string[] {
@@ -69,7 +88,7 @@ export function registerAttachedPaseoBrowser(input: RegisterAttachedBrowserInput
     !guest ||
     guest.isDestroyed() ||
     guest.hostWebContents !== input.sender ||
-    !isPaseoBrowserPartition(input.partition) ||
+    !canUseBrowserPartition(input.partition, input.isAllowedHostPartition) ||
     guest.session !== input.sessionFromPartition(input.partition)
   ) {
     return false;

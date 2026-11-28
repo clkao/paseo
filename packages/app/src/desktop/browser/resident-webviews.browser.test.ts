@@ -230,17 +230,17 @@ describe("resident browser webviews", () => {
     expectResidentWebviewParking(webview as HTMLElement);
   });
 
-  it("keeps the partition of a resident browser when the setting changes", () => {
+  it("reuses a resident on the same route and replaces it when the route partition changes", () => {
     const input = { browserId: "first", workspaceId: "workspace", url: "about:blank", profileHost };
-    const first = ensureTestBrowser(input);
-    const partition = "persist:paseo-shared-work";
-    expect(ensureResidentBrowserWebview({ ...input, partition })).toBe(first);
-    expect(first?.getAttribute("partition")).toBe("persist:paseo-browser");
-    expect(
-      ensureResidentBrowserWebview({ ...input, browserId: "second", partition })?.getAttribute(
-        "partition",
-      ),
-    ).toBe(partition);
+    const local = ensureResidentBrowserWebview({
+      ...input,
+      partition: "persist:paseo-shared-work",
+    });
+    const host = "persist:paseo-browser-host-0123456789abcdef-profile-" + "a".repeat(32);
+    const routed = ensureResidentBrowserWebview({ ...input, partition: host });
+    expect(local?.isConnected).toBe(false);
+    expect(routed?.getAttribute("partition")).toBe(host);
+    expect(ensureResidentBrowserWebview({ ...input, partition: host })).toBe(routed);
   });
 
   it("registers each attached guest when its ID becomes readable before DOM readiness", async () => {

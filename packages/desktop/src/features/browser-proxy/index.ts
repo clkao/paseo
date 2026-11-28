@@ -168,11 +168,17 @@ export function createElectronBrowserProxyController(): {
       if (!target) {
         throw new Error("Invalid browser proxy target");
       }
-      return await manager.ensureHostProxy({
+      const status = await manager.ensureHostProxy({
         serverId: rawInput.serverId,
         target,
         forceReconnect: rawInput.forceReconnect === true,
       });
+      if (rawInput.localPartition === undefined || status.status !== "ready") return status;
+      if (typeof rawInput.localPartition !== "string") throw new Error("Invalid browser profile");
+      await manager.prepareHostProfile(rawInput.serverId, rawInput.localPartition);
+      const prepared = manager.getHostProxyStatus(rawInput.serverId);
+      if (!prepared) throw new Error("Host browser proxy was disposed");
+      return prepared;
     });
 
     ipcMain.handle("paseo:browser-proxy:update-target", (_event, rawInput: unknown) => {

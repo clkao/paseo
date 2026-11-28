@@ -248,6 +248,55 @@ describe("BrowserProxyManager", () => {
     expect(statuses.some((s) => s.status === "reconnecting")).toBe(true);
   });
 
+  test("verifies each profile session before allowing attachment on the shared host tunnel", async () => {
+    const first = createFakeSession();
+    const second = createFakeSession();
+    const broken = createFakeSession(
+      (_url, rules) => `SOCKS5 ${rules.slice("socks5://".length)}; DIRECT`,
+    );
+    const host = "profile-host";
+    const a = "persist:paseo-shared-work";
+    const b = "persist:paseo-shared-personal";
+    const bad = "persist:paseo-shared-broken";
+    const sessions = new Map([
+      [getHostBrowserProxyPartition(host), createFakeSession()],
+      [getHostBrowserProxyPartition(host, a), first],
+      [getHostBrowserProxyPartition(host, b), second],
+      [getHostBrowserProxyPartition(host, bad), broken],
+    ]);
+    const manager = createBrowserProxyManager({
+      requestTicket: async () => "ticket",
+      openTunnelWire: async () => createEchoTunnelWire().wire,
+      getSessionForPartition: (p) => sessions.get(p)!,
+    });
+    managers.push(manager);
+    await expect(manager.prepareHostProfile(host, a)).rejects.toThrow();
+    const base = await manager.ensureHostProxy({
+      serverId: host,
+      target: { type: "directTcp", endpoint: "10.0.0.5:6767" },
+    });
+    expect(await manager.prepareHostProfile(host, "persist:paseo-browser")).toBe(base.partition);
+    const [one, again, two] = await Promise.all(
+      [a, a, b].map((p) => manager.prepareHostProfile(host, p)),
+    );
+    expect(one).toBe(again);
+    expect(one).not.toBe(two);
+    expect(getHostBrowserProxyPartition("other-host", a)).not.toBe(one);
+    for (const session of [first, second]) {
+      expect(session.lastProxyConfig?.proxyRules).toBe(`socks5://127.0.0.1:${base.socksPort}`);
+      expect(session.closeAllConnectionsCalls).toBe(1);
+      expect(session.resolvedUrls).toHaveLength(2);
+      expect(manager.isProxiedSession(session)).toBe(true);
+    }
+    expect(manager.getHostProxyStatus(host)?.profilePartitions).toEqual({ [a]: one, [b]: two });
+    await expect(manager.prepareHostProfile(host, bad)).rejects.toThrow(/resolveProxy/);
+    expect(manager.isAllowedHostPartition(getHostBrowserProxyPartition(host, bad))).toBe(false);
+    expect(manager.isAllowedHostPartition(one)).toBe(true);
+    await manager.releaseHostProxy(host);
+    expect(manager.isAllowedHostPartition(one)).toBe(false);
+    expect(manager.isAllowedHostPartition(two)).toBe(false);
+  });
+
   test("rejects SOCKS5 connections from unauthorized OS socket owners before handshake", async () => {
     const wire = createEchoTunnelWire();
     const session = createFakeSession();

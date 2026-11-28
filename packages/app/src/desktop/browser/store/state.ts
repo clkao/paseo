@@ -166,6 +166,22 @@ export function createBrowserRecord(input: {
   };
 }
 
+function sameBrowserRecord(existing: BrowserRecord, nextRecord: BrowserRecord): boolean {
+  return (
+    nextRecord.url === existing.url &&
+    nextRecord.phase === existing.phase &&
+    nextRecord.profile === existing.profile &&
+    nextRecord.title === existing.title &&
+    nextRecord.isLoading === existing.isLoading &&
+    nextRecord.canGoBack === existing.canGoBack &&
+    nextRecord.canGoForward === existing.canGoForward &&
+    nextRecord.faviconUrl === existing.faviconUrl &&
+    nextRecord.lastError === existing.lastError &&
+    nextRecord.routingMode === existing.routingMode &&
+    browserViewportsEqual(nextRecord.viewport, existing.viewport)
+  );
+}
+
 export function applyBrowserPatch<S extends BrowserIndexState>(
   state: S,
   browserId: string,
@@ -195,19 +211,7 @@ export function applyBrowserPatch<S extends BrowserIndexState>(
     url: normalizeBrowserUrl(patch.url ?? existing.url),
   };
 
-  if (
-    nextRecord.url === existing.url &&
-    nextRecord.phase === existing.phase &&
-    nextRecord.profile === existing.profile &&
-    nextRecord.title === existing.title &&
-    nextRecord.isLoading === existing.isLoading &&
-    nextRecord.canGoBack === existing.canGoBack &&
-    nextRecord.canGoForward === existing.canGoForward &&
-    nextRecord.faviconUrl === existing.faviconUrl &&
-    nextRecord.lastError === existing.lastError &&
-    nextRecord.routingMode === existing.routingMode &&
-    browserViewportsEqual(nextRecord.viewport, existing.viewport)
-  ) {
+  if (sameBrowserRecord(existing, nextRecord)) {
     return state;
   }
 

@@ -47,6 +47,44 @@ describe("resolveBrowserProxyPaneState", () => {
     });
   });
 
+  it("switches the fixed profile between its local and verified host sessions", () => {
+    const localPartition = "persist:paseo-shared-work";
+    const named = "persist:paseo-browser-host-0123456789abcdef-profile-" + "a".repeat(32);
+    const input = {
+      localPartition,
+      routing: {
+        kind: "remote" as const,
+        support: "supported" as const,
+        target: { type: "directTcp" as const, endpoint: "10.0.0.5:6767" },
+      },
+      hostLabel: "devbox",
+      proxyStatusSnapshot: {
+        serverId: "remote",
+        partition: "persist:paseo-browser-host-0123456789abcdef",
+        socksPort: 41000,
+        status: "ready" as const,
+        error: null,
+        profilePartitions: { [localPartition]: named },
+      },
+      ensureError: null,
+      onRetry: noop,
+    };
+    expect(resolveBrowserProxyPaneState({ ...input, effectiveRoutingMode: "host" })).toMatchObject({
+      kind: "ready",
+      partition: named,
+    });
+    expect(resolveBrowserProxyPaneState({ ...input, effectiveRoutingMode: "local" })).toMatchObject(
+      { kind: "ready", partition: localPartition },
+    );
+    expect(
+      resolveBrowserProxyPaneState({
+        ...input,
+        localPartition: "persist:paseo-shared-other",
+        effectiveRoutingMode: "host",
+      }),
+    ).toMatchObject({ kind: "connecting" });
+  });
+
   it("keeps the prepared host partition mounted across transient host disconnects and reconnects", () => {
     const preparedSnapshot = {
       serverId: "srv-remote",

@@ -329,12 +329,10 @@ export function prepareBrowserWebview(
     browserId: string;
     workspaceId: string;
     initialUrl?: string | null;
-    partition?: string;
     profileHost?: BrowserWebviewProfileHost;
   },
 ): void {
   const browser = getBrowserBridge(input.profileHost);
-  const targetPartition = input.partition ?? browser.profilePartition;
   webview.setAttribute(BROWSER_ID_ATTRIBUTE, input.browserId);
   webview.setAttribute("partition", input.partition);
   webview.setAttribute("allowpopups", "true");
@@ -382,7 +380,6 @@ export function ensureResidentBrowserWebview(input: {
   browserId: string;
   workspaceId: string;
   url: string;
-  partition?: string;
   profileHost?: BrowserWebviewProfileHost;
 }): HTMLElement | null {
   const browserId = trimNonEmpty(input.browserId);
@@ -394,12 +391,9 @@ export function ensureResidentBrowserWebview(input: {
     return null;
   }
 
-  const browser = getBrowserBridge(input.profileHost);
-  const desiredPartition = input.partition ?? browser.profilePartition;
-
   const resident = residentWebviewsByBrowserId.get(browserId) ?? null;
   if (resident?.isConnected) {
-    if (getResidentBrowserWebviewPartition(resident) === desiredPartition) {
+    if (getResidentBrowserWebviewPartition(resident) === input.partition) {
       releaseResidentBrowserWebview(browserId, resident);
       return resident;
     }
@@ -408,7 +402,7 @@ export function ensureResidentBrowserWebview(input: {
 
   const existing = findBrowserWebview(browserId, ownerDocument);
   if (existing) {
-    if (getResidentBrowserWebviewPartition(existing) === desiredPartition) {
+    if (getResidentBrowserWebviewPartition(existing) === input.partition) {
       if (existing.parentElement?.id === RESIDENT_BROWSER_HOST_ID) {
         releaseResidentBrowserWebview(browserId, existing);
       }

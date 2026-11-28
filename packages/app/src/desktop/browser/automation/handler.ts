@@ -11,6 +11,11 @@ import {
   resizeResidentBrowserWebview,
 } from "@/desktop/browser/resident-webviews";
 import {
+  installBrowserProxyRendererBridge,
+  prepareHostBrowserPartition as prepareHostBrowserPartitionDefault,
+} from "@/desktop/browser/proxy";
+import { installBrowserFocusGuardBridge } from "./focus-guard";
+import {
   waitForBrowserHydration,
   createFixedBrowserViewport,
   createWorkspaceBrowser,
@@ -46,7 +51,6 @@ export interface BrowserAutomationHandlerOptions {
   serverId?: string;
   getHost?: () => DesktopHostBridge | null;
   ensureResidentBrowserWebview?: typeof ensureResidentBrowserWebviewDefault;
-  readHostBrowserRouting?: typeof readHostBrowserRoutingDefault;
   prepareHostBrowserPartition?: typeof prepareHostBrowserPartitionDefault;
   registrationWaitTimeoutMs?: number;
   registrationPollIntervalMs?: number;
@@ -66,7 +70,6 @@ export function mountBrowserAutomationHandler(
       serverId: options.serverId,
       ensureResidentBrowserWebview:
         options.ensureResidentBrowserWebview ?? ensureResidentBrowserWebviewDefault,
-      readHostBrowserRouting: options.readHostBrowserRouting ?? readHostBrowserRoutingDefault,
       prepareHostBrowserPartition:
         options.prepareHostBrowserPartition ?? prepareHostBrowserPartitionDefault,
       ...(options.registrationWaitTimeoutMs !== undefined
@@ -128,7 +131,6 @@ async function handleBrowserAutomationRequest(params: {
   request: BrowserAutomationExecuteRequest;
   serverId?: string;
   ensureResidentBrowserWebview: typeof ensureResidentBrowserWebviewDefault;
-  readHostBrowserRouting: typeof readHostBrowserRoutingDefault;
   prepareHostBrowserPartition: typeof prepareHostBrowserPartitionDefault;
   registrationWaitTimeoutMs?: number;
   registrationPollIntervalMs?: number;
@@ -139,7 +141,6 @@ async function handleBrowserAutomationRequest(params: {
     request,
     serverId,
     ensureResidentBrowserWebview,
-    readHostBrowserRouting,
     prepareHostBrowserPartition,
     registrationWaitTimeoutMs,
     registrationPollIntervalMs,
@@ -156,7 +157,6 @@ async function handleBrowserAutomationRequest(params: {
           serverId,
           browserHost,
           ensureResidentBrowserWebview,
-          readHostBrowserRouting,
           prepareHostBrowserPartition,
           ...(registrationWaitTimeoutMs !== undefined ? { registrationWaitTimeoutMs } : {}),
           ...(registrationPollIntervalMs !== undefined ? { registrationPollIntervalMs } : {}),
@@ -361,7 +361,6 @@ async function openBrowserTabForRequest(params: {
   serverId?: string;
   browserHost: DesktopHostBridge["browser"] | undefined;
   ensureResidentBrowserWebview: typeof ensureResidentBrowserWebviewDefault;
-  readHostBrowserRouting: typeof readHostBrowserRoutingDefault;
   prepareHostBrowserPartition: typeof prepareHostBrowserPartitionDefault;
   registrationWaitTimeoutMs?: number;
   registrationPollIntervalMs?: number;
@@ -371,7 +370,6 @@ async function openBrowserTabForRequest(params: {
     serverId,
     browserHost,
     ensureResidentBrowserWebview,
-    readHostBrowserRouting,
     prepareHostBrowserPartition,
     registrationWaitTimeoutMs,
     registrationPollIntervalMs,
@@ -404,7 +402,17 @@ async function openBrowserTabForRequest(params: {
     workspaceId,
     workspace.title || workspace.name,
   );
-  const partition = await profilePartition(profile);
+  const prepared = await prepareHostBrowserPartition(serverId, {
+    localPartition: await profilePartition(profile),
+  });
+  if (!prepared.ok) {
+    return browserAutomationFailure({
+      requestId: request.requestId,
+      code: "browser_unsupported",
+      message: prepared.message,
+    });
+  }
+  const { partition, isRemoteHost } = prepared;
   const url = command.args.url ?? "about:blank";
   const workspaceKey = buildWorkspaceTabPersistenceKey({ serverId, workspaceId });
   if (!workspaceKey) {
@@ -414,7 +422,10 @@ async function openBrowserTabForRequest(params: {
       message: "Cannot create a browser tab without a workspace context.",
     });
   }
-  const { browserId, url: normalizedUrl } = createWorkspaceBrowser({ initialUrl: url });
+  const { browserId, url: normalizedUrl } = createWorkspaceBrowser({
+    initialUrl: url,
+    routingMode: isRemoteHost ? "host" : undefined,
+  });
   useBrowserStore.getState().updateBrowser(browserId, { profile });
   const tabId = useWorkspaceLayoutStore.getState().openTab({
     workspaceKey,

@@ -8,17 +8,7 @@ export function getBrowserPopupWindowOptions(
     parent: mainWindow,
     show: true,
     autoHideMenuBar: true,
-    webPreferences: {
-      session: sourceContents.session,
-      nodeIntegration: false,
-      nodeIntegrationInSubFrames: false,
-      nodeIntegrationInWorker: false,
-      contextIsolation: true,
-      sandbox: true,
-      webSecurity: true,
-      webviewTag: false,
-      allowRunningInsecureContent: false,
-    },
+    webPreferences: buildBrowserPopupWebPreferences(sourceContents.session),
   };
 }
 
