@@ -1,0 +1,53 @@
+Sun Nov 29 07:05:29 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/mutants /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-profile-catalog.test.ts -t reserves\ the\ project --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [2m[90m↓[39m[22m src/features/browser-profile-catalog.test.ts[2m > [22mconcurrent creates allocate stable bounded keys inside their group
+ [2m[90m↓[39m[22m src/features/browser-profile-catalog.test.ts[2m > [22mreports a typed code for each rejected create and an unreadable catalog
+ [2m[90m↓[39m[22m src/features/browser-profile-catalog.test.ts[2m > [22mcollisions with the bare project slug ws never allocate a reserved workspace key
+ [31m×[39m src/features/browser-profile-catalog.test.ts[2m > [22mreserves the project's automatic workspace names without occupying them in Shared[32m 13[2mms[22m[39m
+[31m   → expected { ok: true, profile: { …(3) } } to deeply equal { ok: false, code: 'duplicate' }[39m
+ [2m[90m↓[39m[22m src/features/browser-profile-catalog.test.ts[2m > [22mcanonically equivalent spellings are one name; accented and plain names stay distinct
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/browser-profile-catalog.test.ts[2m > [22mreserves the project's automatic workspace names without occupying them in Shared
+[31m[1mAssertionError[22m: expected { ok: true, profile: { …(3) } } to deeply equal { ok: false, code: 'duplicate' }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[32m-   "code": "duplicate",[39m
+[32m-   "ok": false,[39m
+[31m+   "ok": true,[39m
+[31m+   "profile": {[39m
+[31m+     "group": {[39m
+[31m+       "projectId": "project",[39m
+[31m+       "serverId": "host",[39m
+[31m+     },[39m
+[31m+     "name": "MAIN",[39m
+[31m+     "slug": "main",[39m
+[31m+   },[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/features/browser-profile-catalog.test.ts:[2m74:67[22m[39m
+    [90m 72|[39m   [35mconst[39m workspaceNames [33m=[39m [[32m"Main"[39m[33m,[39m [32m"Release"[39m][33m;[39m
+    [90m 73|[39m   [35mfor[39m ([35mconst[39m name [35mof[39m [[32m"  MAIN"[39m[33m,[39m [32m"release"[39m]) {
+    [90m 74|[39m     expect(await catalog.create({ group, name, workspaceNames })).toEq…
+    [90m   |[39m                                                                   [31m^[39m
+    [90m 75|[39m       ok[33m:[39m [35mfalse[39m[33m,[39m
+    [90m 76|[39m       code[33m:[39m [32m"duplicate"[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m4 skipped[39m[90m (5)[39m
+[2m   Start at [22m 07:05:29
+[2m   Duration [22m 283ms[2m (transform 82ms, setup 0ms, import 137ms, tests 14ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:05:30 UTC 2026

@@ -1,0 +1,10 @@
+#!/bin/bash
+set -eu
+e=$(cd "$(dirname "$0")/.." && pwd)
+w=/home/exedev/worktrees/browser-profile-selector
+cd "$w"
+while read -r file; do
+  pkg=${file#packages/}; pkg=${pkg%%/*}
+  (cd "packages/$pkg"; rel=${file#packages/$pkg/}
+  "$e/tools/run" "logs/$pkg-${rel//\//_}" "unit-$pkg" /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run "$rel" --bail=1 --reporter=verbose) || echo "failed $file"
+done < <(git show --name-only --pretty='' 6d2db423d | rg '^packages/(protocol|client|server)/.*test\.ts$')

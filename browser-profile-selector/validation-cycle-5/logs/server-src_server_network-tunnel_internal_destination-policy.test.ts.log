@@ -1,0 +1,52 @@
+Sun Nov 29 07:03:58 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/server
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/unit-server /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/server/network-tunnel/internal/destination-policy.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/server[39m
+
+[90mstdout[2m | src/server/network-tunnel/internal/destination-policy.test.ts
+[22m[39m[dotenv@17.3.1] injecting env (0) from .env.test -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
+[dotenv@17.3.1] injecting env (0) from ../.env -- tip: 🤖 agentic secret storage: https://dotenvx.com/as2
+
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address 169.254.169.254[32m 2[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address 169.254.0.1[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address 169.254.255.255[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address 100.100.100.200[32m 1[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address fe80::1[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address FE80::abcd:1234[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address febf:ffff:ffff:ffff:ffff:ffff:ffff:ffff[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address fe80::1%eth0[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address fd00:ec2::254[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address fd00:0ec2:0000:0000:0000:0000:0000:0254[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address ::ffff:169.254.169.254[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address ::ffff:a9fe:a9fe[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address 0:0:0:0:0:ffff:a9fe:a9fe[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address ::ffff:100.100.100.200[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks metadata and link-local address ::ffff:6464:64c8[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address 127.0.0.1[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address 127.0.0.2[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address ::1[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address ::ffff:127.0.0.1[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address 10.0.0.5[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address 192.168.1.10[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address 172.16.0.1[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address 93.184.216.34[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address 2606:2800:220:1:248:1893:25c8:1946[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address fc00::1[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address fd00:ec2::253[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address 100.100.100.201[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address 169.253.255.255[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows loopback, ordinary private, and public address 169.255.0.1[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mblocks cloud metadata hostnames before DNS resolution[32m 2[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mresolves hostname once and returns validated IPs so caller dials IP directly[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mrejects hostnames that resolve to any blocked address (mixed DNS rebinding defense)[32m 0[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mallows bracketed IPv6 loopback and *.localhost fallback when DNS returns ENOTFOUND[32m 8[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/destination-policy.test.ts[2m > [22mdestination SSRF & DNS-rebinding policy[2m > [22mreturns dns_failed when non-localhost hostname resolution fails[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m34 passed[39m[22m[90m (34)[39m
+[2m   Start at [22m 07:03:59
+[2m   Duration [22m 209ms[2m (transform 51ms, setup 41ms, import 40ms, tests 17ms, environment 0ms)[22m
+
+exit=0
+Sun Nov 29 07:03:59 UTC 2026

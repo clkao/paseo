@@ -1,0 +1,13 @@
+diff --git a/packages/desktop/src/features/browser-webviews/window-open.ts b/packages/desktop/src/features/browser-webviews/window-open.ts
+index d784c5304..c8080ddde 100644
+--- a/packages/desktop/src/features/browser-webviews/window-open.ts
++++ b/packages/desktop/src/features/browser-webviews/window-open.ts
+@@ -191,7 +191,7 @@ export function buildBrowserPopupWebPreferences<TSession>(openerSession: TSessio
+   allowRunningInsecureContent: false;
+ } {
+   return {
+-    session: openerSession,
++    session: null as TSession,
+     nodeIntegration: false,
+     nodeIntegrationInSubFrames: false,
+     nodeIntegrationInWorker: false,

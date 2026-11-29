@@ -1,0 +1,13 @@
+diff --git a/packages/app/src/desktop/browser/proxy/internal/use-host-browser-proxy.ts b/packages/app/src/desktop/browser/proxy/internal/use-host-browser-proxy.ts
+index 1d8b3aef3..f548c9001 100644
+--- a/packages/app/src/desktop/browser/proxy/internal/use-host-browser-proxy.ts
++++ b/packages/app/src/desktop/browser/proxy/internal/use-host-browser-proxy.ts
+@@ -150,7 +150,7 @@ export function resolveBrowserProxyPaneState(input: {
+   // Once the fixed-port SOCKS5 session partition is verified (socksPort !== null),
+   // keep the webview mounted even if a background poll (e.g. HMR) left the cached
+   // tunnel status in "error" or "reconnecting" while the host reconnects.
+-  if (hasPreparedHostPartition(proxyStatusSnapshot)) {
++  if (proxyStatusSnapshot) {
+     return {
+       kind: "ready",
+       partition: proxyStatusSnapshot.partition,

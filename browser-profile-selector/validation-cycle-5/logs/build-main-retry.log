@@ -1,0 +1,9 @@
+Sun Nov 29 06:36:13 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/build npm run build:main --workspace=@getpaseo/desktop
+
+> @getpaseo/desktop@0.18.1 build:main
+> tsc -p tsconfig.json
+
+exit=0
+Sun Nov 29 06:36:16 UTC 2026

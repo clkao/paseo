@@ -1,0 +1,111 @@
+Sun Nov 29 07:08:46 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/restart-mutation-repeat env PASEO_DESKTOP_BROWSER_PROXY_E2E_ARTIFACT_DIR=/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/restart-mutation-repeat env PASEO_DESKTOP_BROWSER_PROFILES_ONLY=1 PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR=/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/restart-mutation-repeat npm run test:e2e:browser-tabs --workspace=@getpaseo/desktop
+
+> @getpaseo/desktop@0.18.1 test:e2e:browser-tabs
+> npm run build:main && node ./e2e/browser-tabs.e2e.mjs
+
+
+> @getpaseo/desktop@0.18.1 build:main
+> tsc -p tsconfig.json
+
+Browser desktop browser E2E failed. Artifacts: /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/restart-mutation-repeat
+A [Error]: expect(received).toMatchObject(expected)
+
+- Expected  - 4
++ Received  + 4
+
+  Object {
+-   "account": "Alice",
+-   "cookie": "account=Alice",
+-   "firstCookie": "account=Alice",
+-   "storage": "Alice",
++   "account": "Signed out",
++   "cookie": "",
++   "firstCookie": "",
++   "storage": null,
+    "url": "http://127.0.0.1:33761/profile-account",
+  }
+    at Proxy.<anonymous> (/home/exedev/worktrees/browser-profile-selector/node_modules/playwright/lib/matchers/expect.js:213:24)
+    at verify (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-profiles.electron.mjs:160:20)
+    at async runProfileJourney (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-profiles.electron.mjs:310:5)
+    at async checkProfiles (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1499:16)
+    at async main (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1532:24)
+    at async file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1660:1 {
+  matcherResult: {
+    message: 'expect(received).toMatchObject(expected)\n' +
+      '\n' +
+      '- Expected  - 4\n' +
+      '+ Received  + 4\n' +
+      '\n' +
+      '  Object {\n' +
+      '-   "account": "Alice",\n' +
+      '-   "cookie": "account=Alice",\n' +
+      '-   "firstCookie": "account=Alice",\n' +
+      '-   "storage": "Alice",\n' +
+      '+   "account": "Signed out",\n' +
+      '+   "cookie": "",\n' +
+      '+   "firstCookie": "",\n' +
+      '+   "storage": null,\n' +
+      '    "url": "http://127.0.0.1:33761/profile-account",\n' +
+      '  }',
+    pass: false
+  }
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+A [Error]: expect(received).toMatchObject(expected)
+
+- Expected  - 4
++ Received  + 4
+
+  Object {
+-   "account": "Alice",
+-   "cookie": "account=Alice",
+-   "firstCookie": "account=Alice",
+-   "storage": "Alice",
++   "account": "Signed out",
++   "cookie": "",
++   "firstCookie": "",
++   "storage": null,
+    "url": "http://127.0.0.1:33761/profile-account",
+  }
+    at Proxy.<anonymous> (/home/exedev/worktrees/browser-profile-selector/node_modules/playwright/lib/matchers/expect.js:213:24)
+    at verify (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-profiles.electron.mjs:160:20)
+    at async runProfileJourney (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-profiles.electron.mjs:310:5)
+    at async checkProfiles (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1499:16)
+    at async main (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1532:24)
+    at async file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1660:1 {
+  matcherResult: {
+    message: 'expect(received).toMatchObject(expected)\n' +
+      '\n' +
+      '- Expected  - 4\n' +
+      '+ Received  + 4\n' +
+      '\n' +
+      '  Object {\n' +
+      '-   "account": "Alice",\n' +
+      '-   "cookie": "account=Alice",\n' +
+      '-   "firstCookie": "account=Alice",\n' +
+      '-   "storage": "Alice",\n' +
+      '+   "account": "Signed out",\n' +
+      '+   "cookie": "",\n' +
+      '+   "firstCookie": "",\n' +
+      '+   "storage": null,\n' +
+      '    "url": "http://127.0.0.1:33761/profile-account",\n' +
+      '  }',
+    pass: false
+  }
+}
+
+Node.js v26.13.1
+npm error Lifecycle script `test:e2e:browser-tabs` failed with error:
+npm error code 1
+npm error path /home/exedev/worktrees/browser-profile-selector/packages/desktop
+npm error workspace @getpaseo/desktop@0.18.1
+npm error location /home/exedev/worktrees/browser-profile-selector/packages/desktop
+npm error command failed
+npm error command sh -c npm run build:main && node ./e2e/browser-tabs.e2e.mjs
+exit=1
+Sun Nov 29 07:09:50 UTC 2026

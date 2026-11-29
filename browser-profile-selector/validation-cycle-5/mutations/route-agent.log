@@ -1,0 +1,73 @@
+Sun Nov 29 07:06:14 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/app
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/mutants /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/desktop/browser/automation/handler.test.ts -t remote\ agent\ browser_new_tab\ prepares --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/app[39m
+
+[90mstderr[2m | src/desktop/browser/automation/handler.test.ts
+[22m[39m[DraftStore] Attachment garbage collection failed Error: IndexedDB is unavailable in this runtime.
+    at ensureIndexedDb [90m(/home/exedev/worktrees/browser-profile-selector/packages/app/[39msrc/attachments/web/indexeddb-attachment-store.ts:27:11[90m)[39m
+    at [90m/home/exedev/worktrees/browser-profile-selector/packages/app/[39msrc/attachments/web/indexeddb-attachment-store.ts:34:21
+    at new Promise (<anonymous>)
+    at openAttachmentDb [90m(/home/exedev/worktrees/browser-profile-selector/packages/app/[39msrc/attachments/web/indexeddb-attachment-store.ts:33:10[90m)[39m
+    at Object.garbageCollect [90m(/home/exedev/worktrees/browser-profile-selector/packages/app/[39msrc/attachments/web/indexeddb-attachment-store.ts:202:24[90m)[39m
+    at [90m/home/exedev/worktrees/browser-profile-selector/packages/app/[39msrc/attachments/service.ts:260:17
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+
+(node:308942) [DEP0151] DeprecationWarning: Package /home/exedev/worktrees/browser-profile-selector/node_modules/react-native-worklets/ has a "main" field set to "./lib/module/index", excluding the full filename and extension to the resolved file at "lib/module/index.js", imported from /home/exedev/worktrees/browser-profile-selector/node_modules/react-native-reanimated/lib/module/initializers.js.
+ Automatic extension resolution of the "main" field is deprecated for ES modules.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mbrowser_new_tab creates a workspace browser tab without stealing focus
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22ma second workspace's no-URL agent tab opens blank in its own partition
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mbrowser_new_tab fails before opening a tab in an unknown workspace
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mbrowser_new_tab returns a retryable timeout when the resident webview does not register
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mbrowser_new_tab wraps registration bridge errors in a response
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mbrowser_resize updates resident webview dimensions
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mbrowser_resize returns not found for a tab outside the request workspace
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mbrowser_close_tab removes the workspace tab, browser record, resident webview, and registry entry
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mbrowser_close_tab returns not found after the tab is gone
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mnon-new-tab requests send the desktop bridge response
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mmissing desktop bridge sends browser_unsupported
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mtyped bridge errors become failure responses
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22munimplemented preload IPC reports browser_unsupported
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22munsubscribe stops handling browser automation requests
+ [31m×[39m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mremote agent browser_new_tab prepares the host proxy partition and sets routingMode to host[32m 70[2mms[22m[39m
+[31m   → expected [ { …(4) } ] to deeply equal [ { …(4) } ][39m
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mremote agent browser_new_tab fails closed without creating a webview when host proxy cannot prepare
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m src/desktop/browser/automation/handler.test.ts[2m > [22mmountBrowserAutomationHandler[2m > [22mremote agent browser_new_tab prepares the host proxy partition and sets routingMode to host
+[31m[1mAssertionError[22m: expected [ { …(4) } ] to deeply equal [ { …(4) } ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    {[22m
+[2m      "browserId": "ca28c0e1-9840-4850-836d-c2df78e7d2f7",[22m
+[32m-     "partition": "persist:paseo-browser-host-0123456789abcdef-profile-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",[39m
+[31m+     "partition": "persist:paseo-browser-host-0123456789abcdef-profile-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-unused",[39m
+[2m      "url": "http://localhost:5173",[22m
+[2m      "workspaceId": "wks_workspace_a",[22m
+[2m    },[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/desktop/browser/automation/handler.test.ts:[2m727:46[22m[39m
+    [90m725|[39m     expect(useBrowserStore.getState().browsersById[result.browserId]?.…
+    [90m726|[39m     expect(useBrowserStore.getState().browsersById[result.browserId]?.…
+    [90m727|[39m     [34mexpect[39m(browser[33m.[39mresident[33m.[39mensuredWebviews)[33m.[39m[34mtoEqual[39m([
+    [90m   |[39m                                              [31m^[39m
+    [90m728|[39m       {
+    [90m729|[39m         browserId[33m:[39m result[33m.[39mbrowserId[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m15 skipped[39m[90m (16)[39m
+[2m   Start at [22m 07:06:15
+[2m   Duration [22m 14.09s[2m (transform 11.52s, setup 48ms, import 13.83s, tests 72ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:06:29 UTC 2026

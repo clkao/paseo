@@ -1,0 +1,13 @@
+diff --git a/packages/app/src/desktop/browser/profiles.ts b/packages/app/src/desktop/browser/profiles.ts
+index 47be5ef4c..3dc294405 100644
+--- a/packages/app/src/desktop/browser/profiles.ts
++++ b/packages/app/src/desktop/browser/profiles.ts
+@@ -5,7 +5,7 @@ export const sharedDefault: BrowserProfileEntry = { group: null, slug: "default"
+ async function identityHash(...parts: string[]): Promise<string> {
+   const digest = await crypto.subtle.digest(
+     "SHA-256",
+-    new TextEncoder().encode(JSON.stringify(["v1", ...parts])),
++    new TextEncoder().encode(JSON.stringify(["v2", ...parts])),
+   );
+   return Array.from(new Uint8Array(digest, 0, 16), (byte) =>
+     byte.toString(16).padStart(2, "0"),

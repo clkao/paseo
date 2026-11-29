@@ -1,0 +1,21 @@
+Sun Nov 29 07:07:19 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/upstream-unit /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-proxy/internal/tunnel-mux.validator-upstream.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [32m✓[39m src/features/browser-proxy/internal/tunnel-mux.validator-upstream.test.ts[2m > [22mTunnelMuxClient[2m > [22mopens a stream, exchanges bidirectional data, respects credit windows, and handles half-close[32m 16[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/tunnel-mux.validator-upstream.test.ts[2m > [22mTunnelMuxClient[2m > [22mreturns daemon Close reason when Open is rejected[32m 1[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/tunnel-mux.validator-upstream.test.ts[2m > [22mTunnelMuxClient[2m > [22mreplies Pong to Ping frames and tears down active streams on wire drop[32m 1[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/tunnel-mux.validator-upstream.test.ts[2m > [22mTunnelMuxClient[2m > [22mrecovers connection receive credit when a backpressured socket is destroyed before drain without accumulating drain listeners[32m 11[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/tunnel-mux.validator-upstream.test.ts[2m > [22mTunnelMuxClient[2m > [22memits half_close only once even when WindowUpdate arrives afterward[32m 22[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/tunnel-mux.validator-upstream.test.ts[2m > [22mTunnelMuxClient[2m > [22msends heartbeat pings and closes a silent half-open wire after heartbeatTimeoutMs[32m 77[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/tunnel-mux.validator-upstream.test.ts[2m > [22mTunnelMuxClient[2m > [22mcloses an unresponsive wire when openStream times out with zero inbound frames[32m 32[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m7 passed[39m[22m[90m (7)[39m
+[2m   Start at [22m 07:07:20
+[2m   Duration [22m 381ms[2m (transform 89ms, setup 0ms, import 104ms, tests 162ms, environment 0ms)[22m
+
+exit=0
+Sun Nov 29 07:07:20 UTC 2026

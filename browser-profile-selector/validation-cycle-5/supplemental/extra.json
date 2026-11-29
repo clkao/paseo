@@ -1,0 +1,103 @@
+{
+  "equivalentAutomatic": {
+    "entered": "Café 1",
+    "automatic": "Café 1",
+    "message": "A profile with this name already exists in this group."
+  },
+  "reservedMessage": "This name is reserved. Choose another name.",
+  "geometry": {
+    "caption": "Shared › International collaboration and customer experience research workspace profile",
+    "scroll": 536,
+    "visible": 316,
+    "overflow": "ellipsis",
+    "frame": {
+      "x": 720,
+      "y": 75.5,
+      "width": 340,
+      "height": 28,
+      "top": 75.5,
+      "right": 1060,
+      "bottom": 103.5,
+      "left": 720
+    },
+    "chevron": {
+      "x": 1044,
+      "y": 83.5,
+      "width": 12,
+      "height": 12,
+      "top": 83.5,
+      "right": 1056,
+      "bottom": 95.5,
+      "left": 1044
+    }
+  },
+  "accentedAndPlain": {
+    "accented": "persist:paseo-project-cfc6b7e5e46869ff3ec0eb65e5a8c6bc-cafe",
+    "plain": "persist:paseo-project-cfc6b7e5e46869ff3ec0eb65e5a8c6bc-cafe-2"
+  },
+  "keyboard": "Shared › default",
+  "unsupported": {
+    "caption": "Shared › default",
+    "url": "about:blank"
+  },
+  "eightSecondResponse": {
+    "browserId": "8bc8594e-195a-40ca-b08b-6129a6996821",
+    "requestedMs": 92,
+    "returnedMs": 218,
+    "respondedMs": 8092,
+    "pending": [
+      "8bc8594e-195a-40ca-b08b-6129a6996821"
+    ],
+    "loaded": [
+      "8bc8594e-195a-40ca-b08b-6129a6996821"
+    ]
+  },
+  "agentWithUnreadableCatalog": {
+    "id": "026cd5d0-0aa9-47ae-8cd7-7516a1a7cc82",
+    "url": "about:blank",
+    "listed": 1
+  },
+  "legacy": {
+    "id": "cfb836ec-10fb-446d-96f1-760b37e43120",
+    "caption": "Shared › default",
+    "cookie": "account=Alice"
+  },
+  "oldCollision": {
+    "before": [
+      {
+        "id": "bb1d6a0a-f90b-41e5-856c-fe19416e755e",
+        "caption": "Desktop browser project 1 › Café 1",
+        "partition": "persist:paseo-project-cfc6b7e5e46869ff3ec0eb65e5a8c6bc-ws-6fb3931c09ad805952a7656399d571f1",
+        "account": "Alice",
+        "cookie": "account=Alice",
+        "storage": "Alice"
+      },
+      {
+        "id": "a72eac71-bca3-46e8-8046-92ea461de61d",
+        "caption": "Desktop browser project 1 › Cafe 1",
+        "partition": "persist:paseo-project-cfc6b7e5e46869ff3ec0eb65e5a8c6bc-cafe-1",
+        "account": "Bob",
+        "cookie": "account=Bob",
+        "storage": "Bob"
+      }
+    ],
+    "after": [
+      {
+        "id": "bb1d6a0a-f90b-41e5-856c-fe19416e755e",
+        "caption": "Desktop browser project 1 › Café 1 (Workspace)",
+        "partition": "persist:paseo-project-cfc6b7e5e46869ff3ec0eb65e5a8c6bc-ws-6fb3931c09ad805952a7656399d571f1",
+        "account": "Alice",
+        "cookie": "account=Alice",
+        "storage": "Alice"
+      },
+      {
+        "id": "a72eac71-bca3-46e8-8046-92ea461de61d",
+        "caption": "Desktop browser project 1 › Café 1",
+        "partition": "persist:paseo-project-cfc6b7e5e46869ff3ec0eb65e5a8c6bc-cafe-1",
+        "account": "Bob",
+        "cookie": "account=Bob",
+        "storage": "Bob"
+      }
+    ]
+  }
+}

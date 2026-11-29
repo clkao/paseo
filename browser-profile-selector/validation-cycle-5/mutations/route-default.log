@@ -1,0 +1,39 @@
+Sun Nov 29 07:06:11 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/mutants /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-proxy/internal/partition.test.ts -t produces\ deterministic --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [31m×[39m src/features/browser-proxy/internal/partition.test.ts[2m > [22mhost browser proxy partition naming[2m > [22mproduces deterministic 16-hex-char persistent partitions per serverId[32m 6[2mms[22m[39m
+[31m   → expected 'persist:paseo-browser-host-e25d4b9562…' to match /^persist:paseo-browser-host-[0-9a-f]{…/[39m
+ [2m[90m↓[39m[22m src/features/browser-proxy/internal/partition.test.ts[2m > [22mhost browser proxy partition naming[2m > [22mvalidates only exact host proxy partition format
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/browser-proxy/internal/partition.test.ts[2m > [22mhost browser proxy partition naming[2m > [22mproduces deterministic 16-hex-char persistent partitions per serverId
+[31m[1mAssertionError[22m: expected 'persist:paseo-browser-host-e25d4b9562…' to match /^persist:paseo-browser-host-[0-9a-f]{…/[39m
+
+[32m- Expected:[39m
+/^persist:paseo-browser-host-[0-9a-f]{16}$/
+
+[31m+ Received:[39m
+"persist:paseo-browser-host-e25d4b956297fee0-default"
+
+[36m [2m❯[22m src/features/browser-proxy/internal/partition.test.ts:[2m17:19[22m[39m
+    [90m 15|[39m     [34mexpect[39m(first)[33m.[39mnot[33m.[39m[34mtoBe[39m(other)[33m;[39m
+    [90m 16|[39m     expect(first.startsWith(PASEO_BROWSER_HOST_PARTITION_PREFIX)).toBe…
+    [90m 17|[39m     [34mexpect[39m(first)[33m.[39m[34mtoMatch[39m([36m/^persist:paseo-browser-host-[0-9a-f]{16}$/[39m)[33m;[39m
+    [90m   |[39m                   [31m^[39m
+    [90m 18|[39m     [34mexpect[39m([34misHostBrowserProxyPartition[39m(first))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m 19|[39m     [34mexpect[39m([34misHostBrowserProxyPartition[39m(other))[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m1 skipped[39m[90m (2)[39m
+[2m   Start at [22m 07:06:11
+[2m   Duration [22m 175ms[2m (transform 30ms, setup 0ms, import 45ms, tests 9ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:06:12 UTC 2026

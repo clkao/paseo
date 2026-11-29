@@ -1,0 +1,23 @@
+New workspace
+History
+Search
+Schedules
+Workspaces
+L
+Local Workspace
+Local Workspace
+Jan 1
+R
+Remote Proxy Workspace
+Remote Proxy Workspace
+now
+Remote Proxy Host
+O
+Old Legacy Workspace
+Old Legacy Workspace
+Jan 1
+Old Legacy Host
+Old Legacy Workspace
+Proxy E2E Target
+Proxy E2E Target
+Old Legacy Workspace › Old Legacy Workspace

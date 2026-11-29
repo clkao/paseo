@@ -1,0 +1,103 @@
+Sun Nov 29 07:07:28 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/restart-mutation env PASEO_DESKTOP_BROWSER_PROXY_E2E_ARTIFACT_DIR=/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/restart-mutation env PASEO_DESKTOP_BROWSER_PROFILES_ONLY=1 PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR=/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/restart-mutation npm run test:e2e:browser-tabs --workspace=@getpaseo/desktop
+
+> @getpaseo/desktop@0.18.1 test:e2e:browser-tabs
+> npm run build:main && node ./e2e/browser-tabs.e2e.mjs
+
+
+> @getpaseo/desktop@0.18.1 build:main
+> tsc -p tsconfig.json
+
+Browser desktop browser E2E failed. Artifacts: /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/restart-mutation
+A [Error]: expect(locator).toHaveText(expected) failed
+
+Locator: locator('[data-testid="browser-profile-label"]:visible')
+Expected: "Desktop browser project 1 › Customer"
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "to.have.text" with timeout 5000ms
+  - waiting for locator('[data-testid="browser-profile-label"]:visible')
+
+    at Proxy.<anonymous> (/home/exedev/worktrees/browser-profile-selector/node_modules/playwright/lib/matchers/expect.js:213:24)
+    at runProfileJourney (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-profiles.electron.mjs:290:27)
+    at async checkProfiles (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1499:16)
+    at async main (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1532:24)
+    at async file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1660:1 {
+  matcherResult: {
+    name: 'toHaveText',
+    expected: 'Desktop browser project 1 › Customer',
+    message: 'expect(locator).toHaveText(expected) failed\n' +
+      '\n' +
+      `Locator: locator('[data-testid="browser-profile-label"]:visible')\n` +
+      'Expected: "Desktop browser project 1 › Customer"\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      '  - Expect "to.have.text" with timeout 5000ms\n' +
+      `  - waiting for locator('[data-testid="browser-profile-label"]:visible')\n`,
+    pass: false,
+    actual: undefined,
+    log: [
+      '  - Expect "to.have.text" with timeout 5000ms',
+      `  - waiting for locator('[data-testid="browser-profile-label"]:visible')`
+    ],
+    timeout: 5000
+  }
+}
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+A [Error]: expect(locator).toHaveText(expected) failed
+
+Locator: locator('[data-testid="browser-profile-label"]:visible')
+Expected: "Desktop browser project 1 › Customer"
+Timeout: 5000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "to.have.text" with timeout 5000ms
+  - waiting for locator('[data-testid="browser-profile-label"]:visible')
+
+    at Proxy.<anonymous> (/home/exedev/worktrees/browser-profile-selector/node_modules/playwright/lib/matchers/expect.js:213:24)
+    at runProfileJourney (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-profiles.electron.mjs:290:27)
+    at async checkProfiles (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1499:16)
+    at async main (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1532:24)
+    at async file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-tabs.e2e.mjs:1660:1 {
+  matcherResult: {
+    name: 'toHaveText',
+    expected: 'Desktop browser project 1 › Customer',
+    message: 'expect(locator).toHaveText(expected) failed\n' +
+      '\n' +
+      `Locator: locator('[data-testid="browser-profile-label"]:visible')\n` +
+      'Expected: "Desktop browser project 1 › Customer"\n' +
+      'Timeout: 5000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      '  - Expect "to.have.text" with timeout 5000ms\n' +
+      `  - waiting for locator('[data-testid="browser-profile-label"]:visible')\n`,
+    pass: false,
+    actual: undefined,
+    log: [
+      '  - Expect "to.have.text" with timeout 5000ms',
+      `  - waiting for locator('[data-testid="browser-profile-label"]:visible')`
+    ],
+    timeout: 5000
+  }
+}
+
+Node.js v26.13.1
+npm error Lifecycle script `test:e2e:browser-tabs` failed with error:
+npm error code 1
+npm error path /home/exedev/worktrees/browser-profile-selector/packages/desktop
+npm error workspace @getpaseo/desktop@0.18.1
+npm error location /home/exedev/worktrees/browser-profile-selector/packages/desktop
+npm error command failed
+npm error command sh -c npm run build:main && node ./e2e/browser-tabs.e2e.mjs
+exit=1
+Sun Nov 29 07:08:23 UTC 2026

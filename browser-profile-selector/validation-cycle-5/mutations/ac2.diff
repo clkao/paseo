@@ -1,0 +1,13 @@
+diff --git a/packages/desktop/src/features/browser-profile-catalog.ts b/packages/desktop/src/features/browser-profile-catalog.ts
+index aee2ec57e..c2254d54e 100644
+--- a/packages/desktop/src/features/browser-profile-catalog.ts
++++ b/packages/desktop/src/features/browser-profile-catalog.ts
+@@ -59,7 +59,7 @@ export function createBrowserProfileCatalog(userData: string) {
+     const siblings = profiles.filter(
+       (row) => row.group?.serverId === group?.serverId && row.group?.projectId === group?.projectId,
+     );
+-    const names = siblings.map((row) => row.name).concat(group ? workspaceNames : []);
++    const names = siblings.map((row) => row.name).concat([]);
+     if (names.some((existing) => nameKey(existing) === nameKey(name)))
+       return { ok: false, code: "duplicate" };
+     const base = foldedSlug(name) || `profile-${randomUUID().slice(0, 8)}`;

@@ -1,0 +1,7 @@
+Sun Nov 29 07:04:26 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/probe node /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/catalog-probe.cjs
+{"original":"Café 1","entered":"Café 1","result":{"ok":false,"code":"duplicate"},"saved":[]}
+{"original":"Café 1","entered":"Café 1","result":{"ok":false,"code":"duplicate"},"saved":[]}
+exit=0
+Sun Nov 29 07:04:27 UTC 2026

@@ -1,0 +1,10 @@
+01443cbc509cb9876f5d18622dca3673450667d0
+b300a8ecf2d880b7e65c3fb176e407d3e01a6a46
+M	packages/app/src/desktop/browser/automation/handler.test.ts
+M	packages/app/src/desktop/browser/proxy/internal/use-host-browser-proxy.test.ts
+M	packages/app/src/desktop/browser/store/state.test.ts
+M	packages/desktop/e2e/browser-proxy.e2e.mjs
+M	packages/desktop/src/features/browser-profile.test.ts
+M	packages/desktop/src/features/browser-proxy/internal/proxy-manager.test.ts
+M	packages/desktop/src/features/browser-proxy/internal/tunnel-mux.test.ts
+M	packages/desktop/src/features/browser-webviews/index.test.ts

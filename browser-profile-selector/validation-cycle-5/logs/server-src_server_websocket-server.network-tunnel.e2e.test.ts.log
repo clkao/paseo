@@ -1,0 +1,21 @@
+Sun Nov 29 07:04:02 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/server
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/unit-server /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/server/websocket-server.network-tunnel.e2e.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/server[39m
+
+[90mstdout[2m | src/server/websocket-server.network-tunnel.e2e.test.ts
+[22m[39m[dotenv@17.3.1] injecting env (0) from .env.test -- tip: ⚙️  enable debug logging with { debug: true }
+[dotenv@17.3.1] injecting env (0) from ../.env -- tip: 🛠️  run anywhere with `dotenvx run -- yourcommand`
+
+ [32m✓[39m src/server/websocket-server.network-tunnel.e2e.test.ts[2m > [22mWebSocketServer network tunnel E2E[2m > [22mdirect secondary WS tunnels HTTP + streaming TCP half-close, blocks replay & SSRF, and receives zero control broadcasts[33m 363[2mms[22m[39m
+ [32m✓[39m src/server/websocket-server.network-tunnel.e2e.test.ts[2m > [22mWebSocketServer network tunnel E2E[2m > [22mE2EE relay secondary WS authenticates via tunnel_hello and pipes HTTP + streaming TCP over encrypted binary frames[32m 204[2mms[22m[39m
+ [32m✓[39m src/server/websocket-server.network-tunnel.e2e.test.ts[2m > [22mWebSocketServer network tunnel E2E[2m > [22mdenies network.tunnel.create_ticket.request when principal lacks workspace.write permission[32m 127[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m3 passed[39m[22m[90m (3)[39m
+[2m   Start at [22m 07:04:02
+[2m   Duration [22m 13.49s[2m (transform 10.23s, setup 43ms, import 12.65s, tests 695ms, environment 0ms)[22m
+
+exit=0
+Sun Nov 29 07:04:17 UTC 2026

@@ -1,0 +1,19 @@
+Sun Nov 29 06:57:28 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/route-probe env PASEO_DESKTOP_BROWSER_PROXY_E2E_ARTIFACT_DIR=/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/route-probe node /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/route-probe.mjs
+held {"checks":[{"url":"http://localhost:80/","result":"SOCKS5 127.0.0.1:41365"},{"url":"http://127.0.0.1:80/","result":"SOCKS5 127.0.0.1:41365"}],"count":0,"local":"persist:paseo-project-d1ab5219f7629331e9fe469c4bb8fb0b-ws-a3996d8784c2227e526c819915a73a62","upstream":"persist:paseo-browser-host-f482e1ee45144362","expectedHost":"persist:paseo-browser-host-f482e1ee45144362-profile-1d20111cc8c511fd02d17b625722a194"}
+popup {"cookie":"account=Alice","marker":"from-host-partition","ws":"WS_OK:ack:hello-tunnel","same":true,"id":3}
+agentError "MCPClientError: Server does not support tools"
+separate {"bytesBeforeDefault":4067,"host":{"found":true,"partition":"persist:paseo-browser-host-f482e1ee45144362-profile-1d20111cc8c511fd02d17b625722a194","browserId":"1f2b659d-f975-4e59-88c2-54a9f606cbe7","href":"http://localhost:38237/","heading":"Proxied HTTP OK","wsResult":"WS_OK:ack:hello-tunnel","marker":"from-host-partition","cookie":"account=Alice"},"sharedDefault":{"found":true,"partition":"persist:paseo-browser-host-f482e1ee45144362","browserId":"bf920c18-756f-4855-8c53-0c4aea739309","href":"http://localhost:38237/","heading":"Proxied HTTP OK","wsResult":"WS_OK:ack:hello-tunnel","marker":"second","cookie":"account=Bob"},"bytes":{"id":"conn-3","clientToServerBytes":5944,"serverToClientBytes":5304,"binaryFrames":44}}
+afterClear [{"found":true,"partition":"persist:paseo-browser-host-f482e1ee45144362","browserId":"bf920c18-756f-4855-8c53-0c4aea739309","href":"http://localhost:38237/","heading":"Proxied HTTP OK","wsResult":"WS_OK:ack:hello-tunnel","marker":null,"cookie":""},{"found":true,"partition":"persist:paseo-browser-host-f482e1ee45144362-profile-1d20111cc8c511fd02d17b625722a194","browserId":"1f2b659d-f975-4e59-88c2-54a9f606cbe7","href":"http://localhost:38237/","heading":"Proxied HTTP OK","wsResult":"WS_OK:ack:hello-tunnel","marker":null,"cookie":""}]
+file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-proxy.e2e.mjs:1259
+    if(observed.agentError || observed.popupError) throw new Error("Supplemental remote checks failed; see observations.json");
+                                                         ^
+
+Error: Supplemental remote checks failed; see observations.json
+    at main (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-proxy.e2e.mjs:1259:58)
+    at async file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-proxy.e2e.mjs:1296:1
+
+Node.js v26.13.1
+exit=1
+Sun Nov 29 06:58:14 UTC 2026

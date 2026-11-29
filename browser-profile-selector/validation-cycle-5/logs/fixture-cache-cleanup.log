@@ -1,0 +1,10 @@
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/vda       42158374912 37648240640 2345873408  95% /
+17M	/tmp/profile-val5.lDSbRC/cold/tmp/tsx-1000
+17M	/tmp/profile-val5.lDSbRC/warm/tmp/tsx-1000
+17M	/tmp/profile-val5.lDSbRC/warm-retry/tmp/tsx-1000
+17M	/tmp/profile-val5.lDSbRC/proxy/tmp/tsx-1000
+17M	/tmp/profile-val5.lDSbRC/supplemental/tmp/tsx-1000
+17M	/tmp/profile-val5.lDSbRC/route-probe/tmp/tsx-1000
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/vda       42158374912 37546344448 2447769600  94% /

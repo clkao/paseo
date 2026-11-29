@@ -1,0 +1,3 @@
+command exit 1 (/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/journey warm warm)
+command exit 1 (/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/proxy-run proxy node packages/desktop/e2e/browser-proxy.e2e.mjs)
+command exit 1 (/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/proxy-run upstream-proxy node /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/upstream-proxy.mjs)

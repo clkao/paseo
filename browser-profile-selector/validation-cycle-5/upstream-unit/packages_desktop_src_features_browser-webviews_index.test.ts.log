@@ -1,0 +1,45 @@
+Sun Nov 29 07:07:20 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/upstream-unit /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-webviews/index.validator-upstream.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [32m✓[39m src/features/browser-webviews/index.validator-upstream.test.ts[2m > [22mbrowser webview attachment[2m > [22maccepts only allowed URLs on the shared profile or registered host proxy partitions[32m 3[2mms[22m[39m
+ [31m×[39m src/features/browser-webviews/index.validator-upstream.test.ts[2m > [22mbrowser webview attachment[2m > [22mregisters a guest attached to an allowed host proxy session[32m 8[2mms[22m[39m
+[31m   → expected false to be true // Object.is equality[39m
+ [90m·[39m src/features/browser-webviews/index.validator-upstream.test.ts[2m > [22mbrowser webview attachment[2m > [22mbinds explicit browser identity to the renderer that hosts the guest
+ [90m·[39m src/features/browser-webviews/index.validator-upstream.test.ts[2m > [22mbrowser webview attachment[2m > [22mrejects a guest hosted by another renderer
+ [90m·[39m src/features/browser-webviews/index.validator-upstream.test.ts[2m > [22mbrowser webview attachment[2m > [22mrejects a guest outside the shared profile
+ [90m·[39m src/features/browser-webviews/index.validator-upstream.test.ts[2m > [22mbrowser webview attachment[2m > [22mconcurrent windows cannot swap browser identities
+ [90m·[39m src/features/browser-webviews/index.validator-upstream.test.ts[2m > [22mbrowser webview attachment[2m > [22munregisters the same browser only from its requesting host
+ [90m·[39m src/features/browser-webviews/index.validator-upstream.test.ts[2m > [22mbrowser webview attachment[2m > [22mremoves registration when the guest is destroyed
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/browser-webviews/index.validator-upstream.test.ts[2m > [22mbrowser webview attachment[2m > [22mregisters a guest attached to an allowed host proxy session
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/features/browser-webviews/index.validator-upstream.test.ts:[2m106:24[22m[39m
+    [90m104|[39m     })[33m;[39m
+    [90m105|[39m
+    [90m106|[39m     [34mexpect[39m(registered)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+    [90m   |[39m                        [31m^[39m
+    [90m107|[39m     expect(getPaseoBrowserIdForWebContents(guest)).toBe("browser-proxi…
+    [90m108|[39m     [34munregisterPaseoBrowser[39m([32m"browser-proxied"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m1 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 07:07:21
+[2m   Duration [22m 244ms[2m (transform 79ms, setup 0ms, import 107ms, tests 12ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:07:21 UTC 2026

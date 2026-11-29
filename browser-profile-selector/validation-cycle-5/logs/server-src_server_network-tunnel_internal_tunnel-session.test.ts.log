@@ -1,0 +1,23 @@
+Sun Nov 29 07:04:00 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/server
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/unit-server /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/server/network-tunnel/internal/tunnel-session.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/server[39m
+
+[90mstdout[2m | src/server/network-tunnel/internal/tunnel-session.test.ts
+[22m[39m[dotenv@17.3.1] injecting env (0) from .env.test -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
+[dotenv@17.3.1] injecting env (0) from ../.env -- tip: ⚙️  load multiple .env files with { path: ['.env.local', '.env'] }
+
+ [32m✓[39m src/server/network-tunnel/internal/tunnel-session.test.ts[2m > [22mTunnelSession binary TCP multiplexer[2m > [22msends tunnel_ready, relays bidirectional TCP data and half-close, and echoes pings[32m 9[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/tunnel-session.test.ts[2m > [22mTunnelSession binary TCP multiplexer[2m > [22menforces per-stream and connection credit windows with real TCP backpressure[32m 74[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/tunnel-session.test.ts[2m > [22mTunnelSession binary TCP multiplexer[2m > [22menforces concurrent stream cap and rejects blocked SSRF destinations[32m 2[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/tunnel-session.test.ts[2m > [22mTunnelSession binary TCP multiplexer[2m > [22mreplenishes stream and connection receive windows as uploaded data drains to TCP[32m 2[2mms[22m[39m
+ [32m✓[39m src/server/network-tunnel/internal/tunnel-session.test.ts[2m > [22mTunnelSession binary TCP multiplexer[2m > [22mcloses an idle tunnel session and tears down active TCP sockets after liveness timeout[32m 143[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m5 passed[39m[22m[90m (5)[39m
+[2m   Start at [22m 07:04:01
+[2m   Duration [22m 520ms[2m (transform 113ms, setup 34ms, import 132ms, tests 231ms, environment 0ms)[22m
+
+exit=0
+Sun Nov 29 07:04:02 UTC 2026

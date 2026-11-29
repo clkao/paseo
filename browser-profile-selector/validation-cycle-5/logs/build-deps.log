@@ -1,0 +1,61 @@
+Sun Nov 29 06:34:55 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/build npm run build:server-deps
+
+> paseo@0.18.1 build:server-deps
+> npm run build:client && concurrently --kill-others-on-fail --names highlight,plugin,relay --prefix-colors yellow,green,blue "npm run build:highlight" "npm run build:plugin" "npm run build:relay"
+
+
+> paseo@0.18.1 build:client
+> npm run build --workspace=@getpaseo/client
+
+
+> @getpaseo/client@0.18.1 build
+> npm run build --workspace=@getpaseo/protocol && npm run build --workspace=@getpaseo/relay && tsc -p tsconfig.json --incremental false
+
+
+> @getpaseo/protocol@0.18.1 prebuild
+> npm run generate:validators
+
+
+> @getpaseo/protocol@0.18.1 generate:validators
+> node scripts/generate-validation-aot.mjs
+
+generated src/generated/validation/ws-outbound.aot.ts: envelope + 267 session message validators; src/generated/validation/message-defaults.ts: 50 outbound + 11 inbound default tables
+
+> @getpaseo/protocol@0.18.1 build
+> tsc -p tsconfig.json --incremental false
+
+
+> @getpaseo/relay@0.18.1 build
+> tsc -p tsconfig.json --incremental false
+
+[relay] 
+[relay] > paseo@0.18.1 build:relay
+[relay] > npm run build --workspace=@getpaseo/relay
+[relay] 
+[relay] 
+[relay] > @getpaseo/relay@0.18.1 build
+[relay] > tsc -p tsconfig.json --incremental false
+[relay] 
+[highlight] 
+[highlight] > paseo@0.18.1 build:highlight
+[highlight] > npm run build --workspace=@getpaseo/highlight
+[highlight] 
+[plugin] 
+[plugin] > paseo@0.18.1 build:plugin
+[plugin] > npm run build --workspace=@getpaseo/plugin
+[plugin] 
+[plugin] 
+[plugin] > @getpaseo/plugin@0.18.1 build
+[plugin] > tsc -p tsconfig.json --incremental false
+[plugin] 
+[highlight] 
+[highlight] > @getpaseo/highlight@0.18.1 build
+[highlight] > tsc -p tsconfig.json --incremental false
+[highlight] 
+[relay] npm run build:relay exited with code 0
+[highlight] npm run build:highlight exited with code 0
+[plugin] npm run build:plugin exited with code 0
+exit=0
+Sun Nov 29 06:35:28 UTC 2026

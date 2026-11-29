@@ -1,0 +1,51 @@
+Sun Nov 29 07:05:49 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/mutants /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-profile.test.ts -t opens\ only\ on-disk --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [2m[90m↓[39m[22m src/features/browser-profile.test.ts[2m > [22mlistPaseoBrowserProfileGuests[2m > [22mreloads live webviews and popups across cleared profiles
+ [2m[90m↓[39m[22m src/features/browser-profile.test.ts[2m > [22mlistPaseoBrowserProfileGuests[2m > [22mreturns live guests across both local and host proxy sessions
+ [31m×[39m src/features/browser-profile.test.ts[2m > [22mlegacy browser profiles[2m > [22mopens only on-disk profiles plus the sessions of live guests[32m 6[2mms[22m[39m
+[31m   → expected [ 'persist:paseo-browser', …(2) ] to deeply equal [ 'persist:paseo-browser', …(4) ][39m
+ [2m[90m↓[39m[22m src/features/browser-profile.test.ts[2m > [22mlegacy browser profiles[2m > [22mclears and reloads a live guest whose new profile is not on disk yet
+ [2m[90m↓[39m[22m src/features/browser-profile.test.ts[2m > [22mlegacy browser profiles[2m > [22mresolves a legacy profile for tab-close cleanup only when it exists on disk
+ [2m[90m↓[39m[22m src/features/browser-profile.test.ts[2m > [22mclearPaseoBrowserProfile[2m > [22mclears site data, HTTP cache, and auth before reloading live guests
+ [2m[90m↓[39m[22m src/features/browser-profile.test.ts[2m > [22mclearPaseoBrowserProfile[2m > [22mskips destroyed guests and logs individual reload failures
+ [2m[90m↓[39m[22m src/features/browser-profile.test.ts[2m > [22mclearPaseoBrowserProfile[2m > [22mpropagates clear failures without reloading guests
+ [2m[90m↓[39m[22m src/features/browser-profile.test.ts[2m > [22mdisk discovery includes closed named, automatic and old per-tab sessions
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/browser-profile.test.ts[2m > [22mlegacy browser profiles[2m > [22mopens only on-disk profiles plus the sessions of live guests
+[31m[1mAssertionError[22m: expected [ 'persist:paseo-browser', …(2) ] to deeply equal [ 'persist:paseo-browser', …(4) ][39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  [[22m
+[2m    "persist:paseo-browser",[22m
+[2m    "persist:paseo-shared-work",[22m
+[32m-   "persist:paseo-project-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-customer",[39m
+[32m-   "persist:paseo-project-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-ws-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",[39m
+[2m    "persist:paseo-browser-123e4567-e89b-42d3-a456-426614174000",[22m
+[2m  ][22m
+
+[36m [2m❯[22m src/features/browser-profile.test.ts:[2m143:24[22m[39m
+    [90m141|[39m
+    [90m142|[39m     // A modern tab ID without a directory is never opened, so no empt…
+    [90m143|[39m     [34mexpect[39m(partitions)[33m.[39m[34mtoEqual[39m([
+    [90m   |[39m                        [31m^[39m
+    [90m144|[39m       [32m"persist:paseo-browser"[39m[33m,[39m
+    [90m145|[39m       [32m"persist:paseo-shared-work"[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m8 skipped[39m[90m (9)[39m
+[2m   Start at [22m 07:05:50
+[2m   Duration [22m 197ms[2m (transform 57ms, setup 0ms, import 77ms, tests 9ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:05:50 UTC 2026

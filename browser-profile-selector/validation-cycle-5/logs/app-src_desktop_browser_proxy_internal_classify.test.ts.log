@@ -1,0 +1,20 @@
+Sun Nov 29 07:02:41 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/app
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/unit-app /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/desktop/browser/proxy/internal/classify.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/app[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/classify.test.ts[2m > [22mloopback URL classification[2m > [22mrecognizes localhost, *.localhost, 127.x, and ::1 hosts[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/classify.test.ts[2m > [22mloopback URL classification[2m > [22mmatches only http/https loopback URLs[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/classify.test.ts[2m > [22mclassifyHostBrowserRouting[2m > [22mclassifies local socket, pipe, and loopback directTcp connections as local[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/classify.test.ts[2m > [22mclassifyHostBrowserRouting[2m > [22mclassifies remote directTcp, SSH, and relay hosts with networkTunnel as supported[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/classify.test.ts[2m > [22mclassifyHostBrowserRouting[2m > [22mfails closed for old daemons, routed hosts, connecting hosts, and offline remote hosts[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/classify.test.ts[2m > [22mclassifyHostBrowserRouting[2m > [22mroutes only loopback URLs on supported remote hosts in Electron to a proxied browser tab[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 07:02:42
+[2m   Duration [22m 237ms[2m (transform 96ms, setup 60ms, import 59ms, tests 5ms, environment 0ms)[22m
+
+exit=0
+Sun Nov 29 07:02:42 UTC 2026

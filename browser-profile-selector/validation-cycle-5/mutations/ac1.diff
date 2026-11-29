@@ -1,0 +1,13 @@
+diff --git a/packages/app/src/desktop/browser/store/state.ts b/packages/app/src/desktop/browser/store/state.ts
+index 3baf730f1..396b526b6 100644
+--- a/packages/app/src/desktop/browser/store/state.ts
++++ b/packages/app/src/desktop/browser/store/state.ts
+@@ -247,7 +247,7 @@ export function sanitizeBrowsersForPersist(state: BrowserIndexState): {
+     browsersById: Object.fromEntries(
+       Object.entries(state.browsersById).map(([browserId, browser]) => [
+         browserId,
+-        { ...browser, isLoading: false, lastError: null },
++        { ...browser, profile: "invalid", isLoading: false, lastError: null },
+       ]),
+     ),
+   };

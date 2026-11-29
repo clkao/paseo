@@ -1,0 +1,30 @@
+#!/bin/bash
+set -u
+e=$(cd "$(dirname "$0")/.." && pwd)
+s=$(cat /tmp/profile-val5-current)
+cd /home/exedev/worktrees/browser-profile-selector
+# Separate fixtures, with only the cold transform cache and map as warm inputs.
+until rg -q '^exit=[0-9]+' "$e/cold/command.log"; do
+  test ! -f "$e/logs/disk-stop" || exit 1
+  sleep 3
+done
+run() {
+  test ! -e "$e/logs/disk-stop" || exit 1
+  "$@" || echo "command exit $? ($*)"
+}
+run "$e/tools/journey" warm warm
+run "$e/tools/proxy-run" proxy node packages/desktop/e2e/browser-proxy.e2e.mjs
+run "$e/tools/journey" supplemental warm
+if ! rg -q 'Browser desktop browser E2E passed' "$e/cold/command.log" && ! rg -q 'Browser desktop browser E2E passed' "$e/warm/command.log"; then
+  run "$e/tools/proxy-run" profiles env PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR="$e/profiles" PASEO_DESKTOP_BROWSER_PROFILES_ONLY=1 npm run test:e2e:browser-tabs --workspace=@getpaseo/desktop
+fi
+run "$e/tools/proxy-run" upstream-proxy node "$e/tools/upstream-proxy.mjs"
+run "$e/tools/tests"
+run "$e/tools/tunnels"
+mkdir -p "$e/harness"
+run "$e/tools/run" logs/capture harness /usr/bin/xvfb-run -a env PASEO_CAPTURE_HARNESS_GROUP=browser-profile PASEO_CAPTURE_HARNESS_OUT_DIR="$e/harness" npm run capture-harness --workspace=@getpaseo/desktop
+run "$e/tools/run" logs/catalog-probe probe node "$e/tools/catalog-probe.cjs"
+run "$e/tools/run" logs/lint checks npm run lint
+run "$e/tools/run" logs/format checks npm run format:check
+run "$e/tools/run" logs/typecheck checks env npm_config_script_shell="$e/tools/typecheck-shell" npm run typecheck
+run python3 "$e/tools/mutations.py" > "$e/logs/mutations.log" 2>&1

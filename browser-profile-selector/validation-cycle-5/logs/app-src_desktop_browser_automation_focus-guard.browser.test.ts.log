@@ -1,0 +1,22 @@
+Sun Nov 29 07:02:03 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/app
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/unit-app /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run --project browser src/desktop/browser/automation/focus-guard.browser.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/app[39m
+
+ [32m✓[39m [30m[42m browser (chromium) [49m[39m src/desktop/browser/automation/focus-guard.browser.test.ts[2m > [22mrenderer agent input focus guard[2m > [22mrestores the composer immediately and on the 50ms late-focus recheck[32m 8[2mms[22m[39m
+ [32m✓[39m [30m[42m browser (chromium) [49m[39m src/desktop/browser/automation/focus-guard.browser.test.ts[2m > [22mrenderer agent input focus guard[2m > [22mrestores the composer when a parked inert surface blurs focus to document.body[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m browser (chromium) [49m[39m src/desktop/browser/automation/focus-guard.browser.test.ts[2m > [22mrenderer agent input focus guard[2m > [22mkeeps focus on the webview when the user was already focused in it[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m browser (chromium) [49m[39m src/desktop/browser/automation/focus-guard.browser.test.ts[2m > [22mrenderer agent input focus guard[2m > [22mdoes not yank focus back if the user focused another host input mid-press[32m 3[2mms[22m[39m
+ [32m✓[39m [30m[42m browser (chromium) [49m[39m src/desktop/browser/automation/focus-guard.browser.test.ts[2m > [22mrenderer agent input focus guard[2m > [22mpreserves the original composer across overlapping presses on two webviews[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m browser (chromium) [49m[39m src/desktop/browser/automation/focus-guard.browser.test.ts[2m > [22mrenderer agent input focus guard[2m > [22mblurs the webview when the saved host element was removed before release[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m browser (chromium) [49m[39m src/desktop/browser/automation/focus-guard.browser.test.ts[2m > [22mrenderer agent input focus guard[2m > [22mrefuses pointer input while the user has an active IME composition in the composer[32m 1[2mms[22m[39m
+ [32m✓[39m [30m[42m browser (chromium) [49m[39m src/desktop/browser/automation/focus-guard.browser.test.ts[2m > [22mrenderer agent input focus guard[2m > [22mstarts IME protection on nonempty compositionupdate and clears it on non-composing input[32m 1[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m8 passed[39m[22m[90m (8)[39m
+[2m   Start at [22m 07:02:03
+[2m   Duration [22m 1.87s[2m (transform 0ms, setup 0ms, import 774ms, tests 18ms, environment 0ms)[22m
+
+exit=0
+Sun Nov 29 07:02:06 UTC 2026

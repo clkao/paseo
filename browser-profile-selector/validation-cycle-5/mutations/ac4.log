@@ -1,0 +1,37 @@
+Sun Nov 29 07:05:46 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/app
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/mutants /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/desktop/browser/profiles.test.ts -t uses\ stable --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/app[39m
+
+ [31m×[39m [30m[42m unit [49m[39m src/desktop/browser/profiles.test.ts[2m > [22muses stable, server-qualified scope keys and the existing shared default[32m 14[2mms[22m[39m
+[31m   → expected 'persist:paseo-project-3e25b14eb3d2828…' to be 'persist:paseo-project-17000d962c58202…' // Object.is equality[39m
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/profiles.test.ts[2m > [22mdistinguishes a previously saved or renamed workspace collision without changing either identity
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/profiles.test.ts[2m > [22mqualifies the automatic label against a canonically equivalent named profile
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m src/desktop/browser/profiles.test.ts[2m > [22muses stable, server-qualified scope keys and the existing shared default
+[31m[1mAssertionError[22m: expected 'persist:paseo-project-3e25b14eb3d2828…' to be 'persist:paseo-project-17000d962c58202…' // Object.is equality[39m
+
+Expected: [32m"persist:paseo-project-[7m17000d962c582024d649a8dc9250b87d-ws-7182ede8064e038c131de82e079c51a0[27m"[39m
+Received: [31m"persist:paseo-project-[7m3e25b14eb3d2828166c64cc49fc2c4d2-ws-bc131fdbd5c83dd4c1e8678723d910ec[27m"[39m
+
+[36m [2m❯[22m src/desktop/browser/profiles.test.ts:[2m13:41[22m[39m
+    [90m 11|[39m   const second = await workspaceProfile("server", "project", "two", "M…
+    [90m 12|[39m   const scope = "persist:paseo-project-17000d962c582024d649a8dc9250b87…
+    [90m 13|[39m   expect(await profilePartition(first)).toBe(scope + "ws-7182ede8064e0…
+    [90m   |[39m                                         [31m^[39m
+    [90m 14|[39m   expect(await profilePartition(second)).toBe(scope + "ws-163672f41dcf…
+    [90m 15|[39m   expect(await profilePartition({ ...first, name: "Renamed" })).toBe(a…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m2 skipped[39m[90m (3)[39m
+[2m   Start at [22m 07:05:47
+[2m   Duration [22m 192ms[2m (transform 60ms, setup 49ms, import 28ms, tests 15ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:05:47 UTC 2026

@@ -1,0 +1,20 @@
+Sun Nov 29 07:03:33 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/unit-desktop /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-proxy/internal/socks5.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [32m✓[39m src/features/browser-proxy/internal/socks5.test.ts[2m > [22mSOCKS5 handshake[2m > [22mparses domain name CONNECT (ATYP=0x03) including fragmented chunks and trailing bytes[32m 5[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/socks5.test.ts[2m > [22mSOCKS5 handshake[2m > [22mparses IPv4 CONNECT (ATYP=0x01)[32m 1[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/socks5.test.ts[2m > [22mSOCKS5 handshake[2m > [22mparses IPv6 CONNECT (ATYP=0x04)[32m 1[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/socks5.test.ts[2m > [22mSOCKS5 handshake[2m > [22mrejects non-CONNECT commands with CommandNotSupported (0x07)[32m 2[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/socks5.test.ts[2m > [22mSOCKS5 handshake[2m > [22mrejects greetings without NO AUTH (0x00) with 0xFF[32m 1[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/socks5.test.ts[2m > [22mSOCKS5 handshake[2m > [22mmaps daemon tunnel close reasons to SOCKS5 reply codes[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m6 passed[39m[22m[90m (6)[39m
+[2m   Start at [22m 07:03:33
+[2m   Duration [22m 226ms[2m (transform 80ms, setup 0ms, import 99ms, tests 11ms, environment 0ms)[22m
+
+exit=0
+Sun Nov 29 07:03:34 UTC 2026

@@ -1,0 +1,58 @@
+Sun Nov 29 07:06:13 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/mutants /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-webviews/window-open.test.ts -t inherits\ the\ opener --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mroutes foreground tabs to a Paseo workspace tab
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mkeeps script-opened windows as real popups
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mkeeps named windows as real popups without a feature string
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mroutes a named target with noopener to a Paseo workspace tab
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mroutes a named target with noreferrer to a Paseo workspace tab
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mroutes Shift-clicked links to a Paseo workspace tab
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mroutes non-popup feature noopener to a Paseo workspace tab
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mroutes non-popup feature noreferrer to a Paseo workspace tab
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mroutes non-popup feature attributionsrc=https://example.com/register to a Paseo workspace tab
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mroutes non-popup feature popup=false to a Paseo workspace tab
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mkeeps an explicitly requested popup as a real popup
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mkeeps legacy browser-chrome features as a real popup
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mkeeps unknown window features as a real popup
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mroutes an all-enabled browser-chrome request to a Paseo workspace tab
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mkeeps POST-backed foreground tabs as real popups
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mbrowser webview window-open requests[2m > [22mdenies unsupported window-open requests
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mpending browser window-open requests[2m > [22mholds early workspace-tab requests until browser identity registration
+ [2m[90m↓[39m[22m src/features/browser-webviews/window-open.test.ts[2m > [22mpending browser window-open requests[2m > [22mdrops pending workspace-tab requests when an unregistered guest is destroyed
+ [31m×[39m src/features/browser-webviews/window-open.test.ts[2m > [22mbuildBrowserPopupWebPreferences[2m > [22minherits the opener guest session instead of hardcoding a partition[32m 6[2mms[22m[39m
+[31m   → expected null to be { id: 'proxied-host-session' } // Object.is equality[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/browser-webviews/window-open.test.ts[2m > [22mbuildBrowserPopupWebPreferences[2m > [22minherits the opener guest session instead of hardcoding a partition
+[31m[1mAssertionError[22m: expected null to be { id: 'proxied-host-session' } // Object.is equality[39m
+
+[32m- Expected:[39m
+{
+  "id": "proxied-host-session",
+}
+
+[31m+ Received:[39m
+null
+
+[36m [2m❯[22m src/features/browser-webviews/window-open.test.ts:[2m187:27[22m[39m
+    [90m185|[39m     [35mconst[39m prefs [33m=[39m [34mbuildBrowserPopupWebPreferences[39m(openerSession)[33m;[39m
+    [90m186|[39m
+    [90m187|[39m     [34mexpect[39m(prefs[33m.[39msession)[33m.[39m[34mtoBe[39m(openerSession)[33m;[39m
+    [90m   |[39m                           [31m^[39m
+    [90m188|[39m     [34mexpect[39m([32m"partition"[39m [35min[39m prefs)[33m.[39m[34mtoBe[39m([35mfalse[39m)[33m;[39m
+    [90m189|[39m     [34mexpect[39m(prefs[33m.[39msandbox)[33m.[39m[34mtoBe[39m([35mtrue[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m18 skipped[39m[90m (19)[39m
+[2m   Start at [22m 07:06:13
+[2m   Duration [22m 260ms[2m (transform 98ms, setup 0ms, import 139ms, tests 8ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:06:14 UTC 2026

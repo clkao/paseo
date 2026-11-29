@@ -1,0 +1,48 @@
+Sun Nov 29 06:50:50 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/proxy env PASEO_DESKTOP_BROWSER_PROXY_E2E_ARTIFACT_DIR=/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/proxy node packages/desktop/e2e/browser-proxy.e2e.mjs
+/home/exedev/worktrees/browser-profile-selector/node_modules/playwright/lib/matchers/expect.js:213
+        return matcher.call(target, ...args);
+                       ^
+
+A [Error]: expect(locator).toBeVisible() failed
+
+Locator: getByRole('button', { name: /^Browser/i }).and(locator(':visible')).first()
+Expected: visible
+Timeout: 15000ms
+Error: element(s) not found
+
+Call log:
+  - Expect "to.be.visible" with timeout 15000ms
+  - waiting for getByRole('button', { name: /^Browser/i }).and(locator(':visible')).first()
+
+    at Proxy.<anonymous> (/home/exedev/worktrees/browser-profile-selector/node_modules/playwright/lib/matchers/expect.js:213:24)
+    at openNewBrowserTabAndNavigate (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-proxy.e2e.mjs:610:31)
+    at async main (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-proxy.e2e.mjs:993:5)
+    at async file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-proxy.e2e.mjs:1125:1 {
+  matcherResult: {
+    message: 'expect(locator).toBeVisible() failed\n' +
+      '\n' +
+      "Locator: getByRole('button', { name: /^Browser/i }).and(locator(':visible')).first()\n" +
+      'Expected: visible\n' +
+      'Timeout: 15000ms\n' +
+      'Error: element(s) not found\n' +
+      '\n' +
+      'Call log:\n' +
+      '  - Expect "to.be.visible" with timeout 15000ms\n' +
+      "  - waiting for getByRole('button', { name: /^Browser/i }).and(locator(':visible')).first()\n",
+    pass: false,
+    actual: undefined,
+    name: 'toBeVisible',
+    expected: 'visible',
+    log: [
+      '  - Expect "to.be.visible" with timeout 15000ms',
+      "  - waiting for getByRole('button', { name: /^Browser/i }).and(locator(':visible')).first()"
+    ],
+    timeout: 15000
+  }
+}
+
+Node.js v26.13.1
+exit=1
+Sun Nov 29 06:51:48 UTC 2026

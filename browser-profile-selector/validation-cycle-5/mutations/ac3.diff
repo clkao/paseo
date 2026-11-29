@@ -1,0 +1,13 @@
+diff --git a/packages/app/src/desktop/browser/automation/handler.ts b/packages/app/src/desktop/browser/automation/handler.ts
+index f8dc7c1de..e8f4c05e7 100644
+--- a/packages/app/src/desktop/browser/automation/handler.ts
++++ b/packages/app/src/desktop/browser/automation/handler.ts
+@@ -403,7 +403,7 @@ async function openBrowserTabForRequest(params: {
+     workspace.title || workspace.name,
+   );
+   const prepared = await prepareHostBrowserPartition(serverId, {
+-    localPartition: await profilePartition(profile),
++    localPartition: "persist:paseo-shared-other",
+   });
+   if (!prepared.ok) {
+     return browserAutomationFailure({

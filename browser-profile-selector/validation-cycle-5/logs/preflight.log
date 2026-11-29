@@ -1,0 +1,35 @@
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/vda       42158374912 36808798208 3185315840  93% /
+From https://github.com/clkao/paseo
+ * branch                validate/browser-profile-selector -> FETCH_HEAD
+4aca49a39efb8ed63e87452445b777e09ab89de1
+Warning: you are leaving 4 commits behind, not connected to
+any of your branches:
+
+  1618e78ff Make the desktop browser-tabs regression pass end to end
+  5a0bf1449 Document browser profile partitions, the catalog and the profile journey
+  8f4d30d42 Trim the desktop browser profile journey and run it in the single boot
+  0e3f56f87 Fix browser profile review findings in the pane, catalog and Clear browser data
+
+If you want to keep them by creating a new branch, this may be a good time
+to do so with:
+
+ git branch <new-branch-name> 1618e78ff
+
+HEAD is now at 4aca49a39 Keep browser profiles isolated across local and host routes
+From https://github.com/clkao/paseo
+ * branch                dev-state  -> FETCH_HEAD
+f791e439229112e7a4bcdc7e1fae1885e2920143
+REPORT.md
+TESTS.md
+cold
+harness
+interrupted-cold
+logs
+mutant-chooser
+mutant-split
+mutant-timeout
+preflight.log
+supplemental
+tools
+warm

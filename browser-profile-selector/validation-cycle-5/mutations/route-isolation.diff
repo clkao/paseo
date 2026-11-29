@@ -1,0 +1,12 @@
+diff --git a/packages/desktop/src/features/browser-proxy/internal/proxy-manager.ts b/packages/desktop/src/features/browser-proxy/internal/proxy-manager.ts
+index 007f4a9ad..a0c89e11c 100644
+--- a/packages/desktop/src/features/browser-proxy/internal/proxy-manager.ts
++++ b/packages/desktop/src/features/browser-proxy/internal/proxy-manager.ts
+@@ -235,6 +235,7 @@ export function createBrowserProxyManager(deps: BrowserProxyManagerDeps): Browse
+       throw new Error("Host browser proxy has not been verified");
+     const partition = getHostBrowserProxyPartition(serverId, localPartition);
+     if (partition === entry.partition) return partition;
++    if (entry.profilePartitions.size || entry.configuredProfiles.size) throw new Error("Only one profile supported");
+     const pending = entry.configuredProfiles.get(partition);
+     if (pending) return pending;
+     const configuring = configureSession(entry, partition, entry.socksPort)

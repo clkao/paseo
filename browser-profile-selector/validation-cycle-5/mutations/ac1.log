@@ -1,0 +1,66 @@
+Sun Nov 29 07:05:28 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/app
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/mutants /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/desktop/browser/store/state.test.ts -t retains\ tab\ phase --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/app[39m
+
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mnormalizeBrowserUrl[2m > [22mnormalizes local development hosts to http by default
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mnormalizeBrowserUrl[2m > [22mnormalizes public hosts to https by default
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mnormalizeBrowserUrl[2m > [22mkeeps explicit protocols unchanged
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mnormalizeBrowserUrl[2m > [22mfalls back to a default URL when input is blank
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mcreateBrowserRecord[2m > [22mnormalizes the initial URL and starts with idle state
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mapplyBrowserPatch[2m > [22mupdates the browser's canonical viewport
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mapplyBrowserPatch[2m > [22mnormalizes URL updates
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mapplyBrowserPatch[2m > [22mreturns the same state reference when nothing changes
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mapplyBrowserPatch[2m > [22mreturns the same state when the browser id is unknown
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mapplyBrowserPatch[2m > [22mreturns the same state when the browser id is blank
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mremoveBrowserFromIndex[2m > [22mremoves the named browser
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mremoveBrowserFromIndex[2m > [22mreturns the same state when the browser id is unknown
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mremoveBrowserFromIndex[2m > [22mreturns the same state when the browser id is blank
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22msanitizeBrowsersForPersist[2m > [22mclears transient fields on every record
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22msanitizeBrowsersForPersist[2m > [22mpreserves viewport state
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mnormalizeBrowserIndexState[2m > [22mdefaults legacy persisted records to Responsive
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mnormalizeBrowserIndexState[2m > [22msupports optional routingMode and defaults to host for remote workspaces and local for local workspaces
+ [31m×[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mretains tab phase across persistence and rejects profile changes after navigation begins[32m 11[2mms[22m[39m
+[31m   → expected { profile: 'invalid', …(11) } to match object { url: 'about:blank', …(2) }
+(10 matching properties omitted from actual)[39m
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mrestores legacy blank records locked and isolates a corrupt explicit profile
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m src/desktop/browser/store/state.test.ts[2m > [22mretains tab phase across persistence and rejects profile changes after navigation begins
+[31m[1mAssertionError[22m: expected { profile: 'invalid', …(11) } to match object { url: 'about:blank', …(2) }
+(10 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "phase": "pristine",[22m
+[32m-   "profile": {[39m
+[32m-     "group": null,[39m
+[32m-     "name": "Work",[39m
+[32m-     "slug": "work",[39m
+[32m-   },[39m
+[31m+   "profile": "invalid",[39m
+[2m    "url": "about:blank",[22m
+[2m  }[22m
+
+[36m [2m❯[22m src/desktop/browser/store/state.test.ts:[2m222:38[22m[39m
+    [90m220|[39m     state [33m=[39m [34mapplyBrowserPatch[39m(state[33m,[39m [32m"blank"[39m[33m,[39m { phase })[33m;[39m
+    [90m221|[39m     state = normalizeBrowserIndexState(sanitizeBrowsersForPersist(stat…
+    [90m222|[39m     expect(state.browsersById.blank).toMatchObject({ url: "about:blank…
+    [90m   |[39m                                      [31m^[39m
+    [90m223|[39m     [35mif[39m (phase [33m!==[39m [32m"pristine"[39m)
+    [90m224|[39m       expect(applyBrowserPatch(state, "blank", { profile: { ...chosen,…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m18 skipped[39m[90m (19)[39m
+[2m   Start at [22m 07:05:29
+[2m   Duration [22m 264ms[2m (transform 74ms, setup 50ms, import 84ms, tests 13ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:05:29 UTC 2026

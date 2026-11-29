@@ -1,0 +1,32 @@
+Sun Nov 29 07:03:57 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/protocol
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/unit-protocol /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/network-tunnel/codec.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/protocol[39m
+
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mexposes expected protocol constants[32m 5[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Open with hostname and port' with fixed 16-byte header[32m 1[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Open with IPv6 literal' with fixed 16-byte header[32m 0[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Opened with initial window' with fixed 16-byte header[32m 1[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Data with binary bytes' with fixed 16-byte header[32m 0[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Data at exact 64 KiB max payload' with fixed 16-byte header[32m 169[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Data with empty payload' with fixed 16-byte header[32m 0[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Stream WindowUpdate' with fixed 16-byte header[32m 0[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Connection WindowUpdate (streamId 0)' with fixed 16-byte header[32m 1[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'HalfClose' with fixed 16-byte header[32m 1[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Close without message' with fixed 16-byte header[32m 1[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Close with UTF-8 message' with fixed 16-byte header[32m 0[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Ping without payload' with fixed 16-byte header[32m 1[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Ping with nonce payload' with fixed 16-byte header[32m 0[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mround-trips 'Pong with nonce payload' with fixed 16-byte header[32m 1[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mdecodes cleanly from a non-zero byteOffset subarray[32m 0[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mrejects truncated, mismatched, unknown, and oversized frames[32m 1[2mms[22m[39m
+ [32m✓[39m src/network-tunnel/codec.test.ts[2m > [22mnetwork-tunnel binary codec[2m > [22mhandles deterministic malformed fuzz inputs without crashing[32m 5[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m18 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 07:03:58
+[2m   Duration [22m 392ms[2m (transform 78ms, setup 0ms, import 97ms, tests 189ms, environment 0ms)[22m
+
+exit=0
+Sun Nov 29 07:03:58 UTC 2026

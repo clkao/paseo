@@ -1,0 +1,86 @@
+Using existing local React DevTools at /tmp/profile-val5.lDSbRC/existing-devtools in /tmp/profile-val5.lDSbRC/cold/tmp/paseo-desktop-browser-e2e-im5Ghn/electron-user-data
+[metro] Using src/app as the root directory for Expo Router.
+[metro] Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+[metro] Waiting on http://localhost:46725
+[metro]
+[metro] Logs for your project will appear below.
+[electron] Debugger listening on ws://127.0.0.1:34505/7d232580-01e2-4eab-ae25-c2226b23d3ca
+[electron] For help, see: https://nodejs.org/learn/getting-started/debugging
+[electron] 06:36:35.072 › [desktop] app startup {
+[electron]   version: '0.18.1',
+[electron]   platform: 'linux',
+[electron]   arch: 'x64',
+[electron]   isPackaged: false
+[electron] }
+[electron] 06:36:35.079 › [dev-user-data] forced userData dir: /tmp/profile-val5.lDSbRC/cold/tmp/paseo-desktop-browser-e2e-im5Ghn/electron-user-data
+[electron] 06:36:35.079 › [electron-flags] --remote-debugging-address=127.0.0.1 --remote-debugging-port=33571
+[electron] 06:36:35.079 › [linux-sandbox] { enabled: false, reason: 'Chromium default' }
+[electron] 06:36:35.081 › [login-shell-env] start {
+[electron]   shell: '/bin/bash',
+[electron]   shellArgs: [ '-i', '-l', '-c' ],
+[electron]   attempts: [
+[electron]     { attemptKind: 'interactive', shellArgs: [Array] },
+[electron]     { attemptKind: 'non-interactive', shellArgs: [Array] }
+[electron]   ],
+[electron]   timeoutMs: 30000,
+[electron]   beforePath: '/tmp/profile-val5.lDSbRC/cold/tmp/paseo-desktop-browser-e2e-im5Ghn/url-handler:/home/exedev/worktrees/browser-profile-selector/packages/desktop/node_modules/.bin:/home/exedev/worktrees/browser-profile-selector/packages/node_modules/.bin:/home/exedev/worktrees/browser-profile-selector/node_modules/.bin:/home/exedev/worktrees/node_modules/.bin:/home/exedev/node_modules/.bin:/home/node_modules/.bin:/node_modules/.bin:/home/exedev/node/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/bin:/home/exedev/.local/bin:/usr/local/bin:/usr/bin:/bin'
+[electron] }
+[electron] 06:36:35.157 › [login-shell-env] attempt applied {
+[electron]   attemptKind: 'interactive',
+[electron]   shell: '/bin/bash',
+[electron]   shellArgs: [ '-i', '-l', '-c' ],
+[electron]   reason: 'success',
+[electron]   durationMs: 76,
+[electron]   timeoutMs: 15000
+[electron] }
+[electron] 06:36:35.158 › [login-shell-env] applied {
+[electron]   attemptKind: 'interactive',
+[electron]   durationMs: 78,
+[electron]   timeoutMs: 30000,
+[electron]   beforePath: '/tmp/profile-val5.lDSbRC/cold/tmp/paseo-desktop-browser-e2e-im5Ghn/url-handler:/home/exedev/worktrees/browser-profile-selector/packages/desktop/node_modules/.bin:/home/exedev/worktrees/browser-profile-selector/packages/node_modules/.bin:/home/exedev/worktrees/browser-profile-selector/node_modules/.bin:/home/exedev/worktrees/node_modules/.bin:/home/exedev/node_modules/.bin:/home/node_modules/.bin:/node_modules/.bin:/home/exedev/node/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/bin:/home/exedev/.local/bin:/usr/local/bin:/usr/bin:/bin',
+[electron]   afterPath: '/tmp/profile-val5.lDSbRC/cold/tmp/paseo-desktop-browser-e2e-im5Ghn/url-handler:/home/exedev/worktrees/browser-profile-selector/packages/desktop/node_modules/.bin:/home/exedev/worktrees/browser-profile-selector/packages/node_modules/.bin:/home/exedev/worktrees/browser-profile-selector/node_modules/.bin:/home/exedev/worktrees/node_modules/.bin:/home/exedev/node_modules/.bin:/home/node_modules/.bin:/node_modules/.bin:/home/exedev/node/lib/node_modules/npm/node_modules/@npmcli/run-script/lib/node-gyp-bin:/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/bin:/home/exedev/.local/bin:/usr/local/bin:/usr/bin:/bin:/snap/bin',
+[electron]   pathChanged: true,
+[electron]   shell: '/bin/bash'
+[electron] }
+[electron] [282925:1129/063635.199469:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[electron]
+[electron] DevTools listening on ws://127.0.0.1:33571/devtools/browser/4ddb4f83-e782-4a88-9289-c799ada2e82b
+[electron] [282925:1129/063635.267920:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[electron] [282925:1129/063635.269792:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[electron] [282925:1129/063635.371008:ERROR:dbus/bus.cc:406] Failed to connect to the bus: Could not parse server address: Unknown address type (examples of valid types are "tcp" and on UNIX "unix")
+[electron] [282925:1129/063635.391184:ERROR:dbus/object_proxy.cc:572] Failed to call method: org.freedesktop.DBus.NameHasOwner: object_path= /org/freedesktop/DBus: unknown error type: 
+[electron] [DevTools] Loaded: React Developer Tools
+[metro]
+[metro] <--- Last few GCs --->
+[metro]
+[metro] [282908:0x466d5000]   154549 ms: Mark-Compact 1992.0 (2058.1) -> 1992.0 (2056.1) MB, pooled: 11.5 MB, 1981.92 / 0.00 ms (average mu = 0.079, current mu = 0.000) allocation failure; GC in old space requested
+[metro] [282908:0x466d5000]   156402 ms: Mark-Compact (reduce) 1992.0 (2056.1) -> 1991.7 (2049.4) MB, pooled: 0.0 MB, 1852.17 / 0.00 ms (average mu = 0.043, current mu = 0.001) last resort; GC in old space requested
+[metro]
+[metro] FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+[metro] ----- Native stack trace -----
+[metro]
+[metro]  1: 0x842e50  [node]
+[metro]  2: 0x8430bd node::OOMErrorHandler(char const*, v8::OOMDetails const&) [node]
+[metro]  3: 0xcd716b  [node]
+[metro]  4: 0xf46aa5  [node]
+[metro]  5: 0xf44cac  [node]
+[metro]  6: 0xf453d3  [node]
+[metro]  7: 0xf37bec  [node]
+[metro]  8: 0xf374ff  [node]
+[metro]  9: 0xf11e1d  [node]
+[metro] 10: 0xf0dae0  [node]
+[metro] 11: 0xef7467  [node]
+[metro] 12: 0x1116c23  [node]
+[metro] 13: 0x13c1606  [node]
+[metro] 14: 0x7fd0b6e3ea76 
+[metro] Aborted
+[electron] (electron) 'console-message' arguments are deprecated and will be removed. Please use Event<WebContentsConsoleMessageEventParams> object instead.
+[electron] 06:39:07.507 › %cElectron Security Warning (Insecure Content-Security-Policy) font-weight: bold; This renderer process has either no Content Security
+[electron]   Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+[electron]   this app to unnecessary security risks.
+[electron]
+[electron] For more information and help, consult
+[electron] https://electronjs.org/docs/tutorial/security.
+[electron] This warning will not show up
+[electron] once the app is packaged.
+[metro] exited with 134

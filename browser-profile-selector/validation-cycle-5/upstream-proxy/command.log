@@ -1,0 +1,15 @@
+Sun Nov 29 07:00:12 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/upstream-proxy env PASEO_DESKTOP_BROWSER_PROXY_E2E_ARTIFACT_DIR=/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/upstream-proxy node /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/upstream-proxy.mjs
+file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-proxy.e2e.mjs:25
+  if (!condition) throw new Error(message);
+                        ^
+
+Error: Expected deterministic host proxy partition, got persist:paseo-browser-host-f482e1ee45144362-profile-1d20111cc8c511fd02d17b625722a194
+    at assert (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-proxy.e2e.mjs:25:25)
+    at main (file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-proxy.e2e.mjs:887:5)
+    at async file:///home/exedev/worktrees/browser-profile-selector/packages/desktop/e2e/browser-proxy.e2e.mjs:1062:1
+
+Node.js v26.13.1
+exit=1
+Sun Nov 29 07:00:51 UTC 2026

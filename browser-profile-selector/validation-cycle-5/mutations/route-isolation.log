@@ -1,0 +1,37 @@
+Sun Nov 29 07:05:54 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/mutants /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-proxy/internal/proxy-manager.test.ts -t verifies\ each\ profile --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [2m[90m↓[39m[22m src/features/browser-proxy/internal/proxy-manager.test.ts[2m > [22mBrowserProxyManager[2m > [22mconfigures fixed-port SOCKS5 + session proxy, verifies resolveProxy, and keeps the same port across tunnel reconnect
+ [31m×[39m src/features/browser-proxy/internal/proxy-manager.test.ts[2m > [22mBrowserProxyManager[2m > [22mverifies each profile session before allowing attachment on the shared host tunnel[32m 10[2mms[22m[39m
+[31m   → Only one profile supported[39m
+ [2m[90m↓[39m[22m src/features/browser-proxy/internal/proxy-manager.test.ts[2m > [22mBrowserProxyManager[2m > [22mrejects SOCKS5 connections from unauthorized OS socket owners before handshake
+ [2m[90m↓[39m[22m src/features/browser-proxy/internal/proxy-manager.test.ts[2m > [22mBrowserProxyManager[2m > [22mfails closed when session.resolveProxy does not confirm the SOCKS5 proxy for loopback
+ [2m[90m↓[39m[22m src/features/browser-proxy/internal/proxy-manager.test.ts[2m > [22mBrowserProxyManager[2m > [22mkeeps socksPort null on initial tunnel failure, and preserves socksPort across later reconnect errors
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/browser-proxy/internal/proxy-manager.test.ts[2m > [22mBrowserProxyManager[2m > [22mverifies each profile session before allowing attachment on the shared host tunnel
+[31m[1mError[22m: Only one profile supported[39m
+[36m [2m❯[22m Object.prepareHostProfile src/features/browser-proxy/internal/proxy-manager.ts:[2m238:78[22m[39m
+    [90m236|[39m     const partition = getHostBrowserProxyPartition(serverId, localPart…
+    [90m237|[39m     [35mif[39m (partition [33m===[39m entry[33m.[39mpartition) [35mreturn[39m partition[33m;[39m
+    [90m238|[39m     if (entry.profilePartitions.size || entry.configuredProfiles.size)…
+    [90m   |[39m                                                                              [31m^[39m
+    [90m239|[39m     [35mconst[39m pending [33m=[39m entry[33m.[39mconfiguredProfiles[33m.[39m[35mget[39m(partition)[33m;[39m
+    [90m240|[39m     [35mif[39m (pending) [35mreturn[39m pending[33m;[39m
+[90m [2m❯[22m src/features/browser-proxy/internal/proxy-manager.test.ts:[2m280:36[22m[39m
+[90m [2m❯[22m src/features/browser-proxy/internal/proxy-manager.test.ts:[2m280:17[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m4 skipped[39m[90m (5)[39m
+[2m   Start at [22m 07:05:54
+[2m   Duration [22m 1.02s[2m (transform 527ms, setup 0ms, import 904ms, tests 11ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:05:56 UTC 2026

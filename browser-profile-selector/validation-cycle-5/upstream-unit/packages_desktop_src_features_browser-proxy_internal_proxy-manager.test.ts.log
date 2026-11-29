@@ -1,0 +1,18 @@
+Sun Nov 29 07:07:17 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/upstream-unit /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-proxy/internal/proxy-manager.validator-upstream.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [32m✓[39m src/features/browser-proxy/internal/proxy-manager.validator-upstream.test.ts[2m > [22mBrowserProxyManager[2m > [22mconfigures fixed-port SOCKS5 + session proxy, verifies resolveProxy, and keeps the same port across tunnel reconnect[32m 14[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/proxy-manager.validator-upstream.test.ts[2m > [22mBrowserProxyManager[2m > [22mrejects SOCKS5 connections from unauthorized OS socket owners before handshake[32m 1[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/proxy-manager.validator-upstream.test.ts[2m > [22mBrowserProxyManager[2m > [22mfails closed when session.resolveProxy does not confirm the SOCKS5 proxy for loopback[32m 1[2mms[22m[39m
+ [32m✓[39m src/features/browser-proxy/internal/proxy-manager.validator-upstream.test.ts[2m > [22mBrowserProxyManager[2m > [22mkeeps socksPort null on initial tunnel failure, and preserves socksPort across later reconnect errors[32m 2[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m4 passed[39m[22m[90m (4)[39m
+[2m   Start at [22m 07:07:18
+[2m   Duration [22m 1.12s[2m (transform 596ms, setup 0ms, import 970ms, tests 19ms, environment 0ms)[22m
+
+exit=0
+Sun Nov 29 07:07:19 UTC 2026

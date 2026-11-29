@@ -1,0 +1,13 @@
+diff --git a/packages/app/src/desktop/browser/profiles.ts b/packages/app/src/desktop/browser/profiles.ts
+index 47be5ef4c..a236420ce 100644
+--- a/packages/app/src/desktop/browser/profiles.ts
++++ b/packages/app/src/desktop/browser/profiles.ts
+@@ -22,7 +22,7 @@ export function sameProfile(a: BrowserProfileEntry, b: BrowserProfileEntry): boo
+ 
+ // Canonically equivalent spellings (é vs e + U+0301) render identically, so they are one name.
+ function nameKey(name: string): string {
+-  return name.normalize("NFC").trim().toLowerCase();
++  return name.trim().toLowerCase();
+ }
+ 
+ // Catalogs created before automatic names were reserved, and later workspace renames,

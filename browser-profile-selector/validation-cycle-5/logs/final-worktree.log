@@ -1,0 +1,5 @@
+porcelain exit=0
+diff exit=0
+4aca49a39efb8ed63e87452445b777e09ab89de1
+Filesystem       1B-blocks        Used  Available Use% Mounted on
+/dev/vda       42158374912 37814579200 2179534848  95% /

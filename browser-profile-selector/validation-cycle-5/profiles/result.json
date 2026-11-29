@@ -1,0 +1,127 @@
+{
+  "profiles": {
+    "before": [
+      {
+        "id": "e1ec12bc-5c46-4178-bd25-416fd0bc38c2",
+        "label": "Shared › Work",
+        "account": "Alice",
+        "cookie": "account=Alice",
+        "storage": "Alice",
+        "url": "http://127.0.0.1:36271/profile-account",
+        "firstCookie": "",
+        "screenshot": "before-alice.png"
+      },
+      {
+        "id": "6f588e46-664c-493d-b1d9-e820aa974282",
+        "label": "Desktop browser project 1 › Customer",
+        "account": "Bob",
+        "cookie": "account=Bob",
+        "storage": "Bob",
+        "url": "http://127.0.0.1:36271/profile-account",
+        "firstCookie": "",
+        "screenshot": "before-bob.png"
+      }
+    ],
+    "after": [
+      {
+        "id": "e1ec12bc-5c46-4178-bd25-416fd0bc38c2",
+        "label": "Shared › Work",
+        "account": "Alice",
+        "cookie": "account=Alice",
+        "storage": "Alice",
+        "url": "http://127.0.0.1:36271/profile-account",
+        "firstCookie": "account=Alice",
+        "screenshot": "after-alice.png"
+      },
+      {
+        "id": "6f588e46-664c-493d-b1d9-e820aa974282",
+        "label": "Desktop browser project 1 › Customer",
+        "account": "Bob",
+        "cookie": "account=Bob",
+        "storage": "Bob",
+        "url": "http://127.0.0.1:36271/profile-account",
+        "firstCookie": "account=Bob",
+        "screenshot": "after-bob.png"
+      }
+    ],
+    "groups": [
+      {
+        "workspace": "desktop-browser-evict-one",
+        "selected": "Browser profile Desktop browser project 1 › Desktop browser workspace 2",
+        "shared": "Shared\ndefault\nWork\nCreate new shared profile…",
+        "groupLabels": [
+          "Shared",
+          "Desktop browser project 1"
+        ],
+        "project": "Desktop browser project 1\nDesktop browser workspace 2\nCustomer\nCreate new project profile…",
+        "checked": "Desktop browser workspace 2"
+      },
+      {
+        "workspace": "desktop-browser-evict-two",
+        "selected": "Browser profile Desktop browser project 3 › Desktop browser workspace 3",
+        "shared": "Shared\ndefault\nWork\nCreate new shared profile…",
+        "groupLabels": [
+          "Shared",
+          "Desktop browser project 3"
+        ],
+        "project": "Desktop browser project 3\nDesktop browser workspace 3\nCreate new project profile…",
+        "checked": "Desktop browser workspace 3"
+      }
+    ],
+    "duplicate": {
+      "error": "A profile with this name already exists in this group.",
+      "automatic": "Desktop browser project 1 › Desktop browser workspace 1"
+    },
+    "delayedRegistration": {
+      "browserId": "c1baf215-b860-4170-a457-c00b364c84bf",
+      "requestedMs": 58,
+      "returnedMs": 225,
+      "respondedMs": 255,
+      "pending": [
+        "c1baf215-b860-4170-a457-c00b364c84bf"
+      ],
+      "loaded": [
+        "c1baf215-b860-4170-a457-c00b364c84bf"
+      ]
+    },
+    "defaults": {
+      "parked": "b56c1a2e-f171-43b4-b3a4-5761e3563c73",
+      "supplied": "87fda3df-b11a-49cf-b57c-79ecbca9ddb6",
+      "link": "9d3a7bae-4055-49da-b282-7b83da933eab",
+      "firstRequest": "account=Workspace",
+      "plugin": {
+        "id": "6fe74aea-eb29-470b-a06d-fd0f3458a4c9",
+        "label": "Desktop browser project 1 › Desktop browser workspace 1",
+        "firstRequest": "account=Workspace"
+      },
+      "exampleRequests": []
+    },
+    "processes": [
+      298444,
+      299354
+    ],
+    "restored": {
+      "revisited": "c41c82e2-deb8-4f63-83ff-eef1740bbe4c",
+      "untouched": "3433bd28-b45e-40db-bb41-c2ce9edb4a97"
+    },
+    "clear": {
+      "open": [
+        "e1ec12bc-5c46-4178-bd25-416fd0bc38c2",
+        "6f588e46-664c-493d-b1d9-e820aa974282"
+      ],
+      "closed": "87fda3df-b11a-49cf-b57c-79ecbca9ddb6",
+      "closedPartition": "persist:paseo-project-9981802f064cfaa6f70f76d54b3b5b38-ws-a1fd6c6c0c2e89d3fa7fb2bfd9e0598c",
+      "liveBefore": [
+        "paseo-shared-work",
+        "paseo-project-9981802f064cfaa6f70f76d54b3b5b38-customer",
+        "paseo-shared-work",
+        "paseo-project-9981802f064cfaa6f70f76d54b3b5b38-customer"
+      ],
+      "openLabel": "Shared › Work",
+      "reopenedLabel": "Desktop browser project 1 › Customer",
+      "cookie": "",
+      "storage": null,
+      "unrelated": "retained"
+    }
+  }
+}

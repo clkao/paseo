@@ -1,0 +1,11 @@
+Sun Nov 29 07:04:27 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/checks npm run lint
+
+> paseo@0.18.1 lint
+> oxlint
+
+Found 0 warnings and 0 errors.
+Finished in 6.6s on 6024 files with 177 rules using 2 threads.
+exit=0
+Sun Nov 29 07:04:34 UTC 2026

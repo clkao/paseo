@@ -1,0 +1,6 @@
+Sun Nov 29 06:58:14 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/profiles env PASEO_DESKTOP_BROWSER_PROXY_E2E_ARTIFACT_DIR=/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/profiles env PASEO_DESKTOP_BROWSER_E2E_ARTIFACT_DIR=/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/profiles node /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/clear-journey.mjs
+Per-tab browser profile journey passed.
+exit=0
+Sun Nov 29 06:59:21 UTC 2026

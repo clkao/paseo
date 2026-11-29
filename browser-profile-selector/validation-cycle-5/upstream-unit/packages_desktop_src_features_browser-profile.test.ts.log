@@ -1,0 +1,40 @@
+Sun Nov 29 07:07:16 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/upstream-unit /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-profile.validator-upstream.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [31m×[39m src/features/browser-profile.validator-upstream.test.ts[2m > [22mlistPaseoBrowserProfileGuests[2m > [22mreturns every live webview and popup in the shared profile[32m 4[2mms[22m[39m
+[31m   → Cannot read properties of undefined (reading 'has')[39m
+ [90m·[39m src/features/browser-profile.validator-upstream.test.ts[2m > [22mlistPaseoBrowserProfileGuests[2m > [22mreturns live guests across both local and host proxy sessions
+ [90m·[39m src/features/browser-profile.validator-upstream.test.ts[2m > [22mhost browser proxy partitions cleanup[2m > [22mdiscovers persisted host proxy partitions from userData and includes them in profile sessions
+ [90m·[39m src/features/browser-profile.validator-upstream.test.ts[2m > [22mlegacy browser profiles[2m > [22maccepts only unique saved browser ids and resolves their old partitions
+ [90m·[39m src/features/browser-profile.validator-upstream.test.ts[2m > [22mlegacy browser profiles[2m > [22mresolves one valid legacy profile for tab-close cleanup
+ [90m·[39m src/features/browser-profile.validator-upstream.test.ts[2m > [22mclearPaseoBrowserProfile[2m > [22mclears site data, HTTP cache, and auth before reloading live guests
+ [90m·[39m src/features/browser-profile.validator-upstream.test.ts[2m > [22mclearPaseoBrowserProfile[2m > [22mskips destroyed guests and logs individual reload failures
+ [90m·[39m src/features/browser-profile.validator-upstream.test.ts[2m > [22mclearPaseoBrowserProfile[2m > [22mpropagates clear failures without reloading guests
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/browser-profile.validator-upstream.test.ts[2m > [22mlistPaseoBrowserProfileGuests[2m > [22mreturns every live webview and popup in the shared profile
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'has')[39m
+[36m [2m❯[22m src/features/browser-profile.ts:[2m138:29[22m[39m
+    [90m136|[39m       [33m![39mcontents[33m.[39m[34misDestroyed[39m() [33m&&[39m
+    [90m137|[39m       (contents.getType() === "webview" || contents.getType() === "win…
+    [90m138|[39m       input[33m.[39mprofileSessions[33m.[39m[34mhas[39m(contents[33m.[39msession)[33m,[39m
+    [90m   |[39m                             [31m^[39m
+    [90m139|[39m   )[33m;[39m
+    [90m140|[39m }
+[90m [2m❯[22m listPaseoBrowserProfileGuests src/features/browser-profile.ts:[2m134:28[22m[39m
+[90m [2m❯[22m src/features/browser-profile.validator-upstream.test.ts:[2m83:20[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (8)[39m
+[2m   Start at [22m 07:07:17
+[2m   Duration [22m 195ms[2m (transform 60ms, setup 0ms, import 77ms, tests 5ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:07:17 UTC 2026

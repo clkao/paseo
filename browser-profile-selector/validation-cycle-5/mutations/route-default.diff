@@ -1,0 +1,13 @@
+diff --git a/packages/desktop/src/features/browser-proxy/internal/partition.ts b/packages/desktop/src/features/browser-proxy/internal/partition.ts
+index e997da7a6..244b2490a 100644
+--- a/packages/desktop/src/features/browser-proxy/internal/partition.ts
++++ b/packages/desktop/src/features/browser-proxy/internal/partition.ts
+@@ -15,7 +15,7 @@ export function getHostBrowserProxyPartition(
+   }
+   const digest = createHash("sha256").update(normalized, "utf8").digest("hex").slice(0, 16);
+   const host = `${PASEO_BROWSER_HOST_PARTITION_PREFIX}${digest}`;
+-  if (localPartition === "persist:paseo-browser") return host;
++  if (localPartition === "persist:paseo-browser") return host + "-default";
+   const profile = createHash("sha256").update(localPartition, "utf8").digest("hex").slice(0, 32);
+   return `${host}-profile-${profile}`;
+ }

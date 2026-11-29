@@ -1,0 +1,13 @@
+diff --git a/packages/app/src/desktop/browser/proxy/internal/use-host-browser-proxy.ts b/packages/app/src/desktop/browser/proxy/internal/use-host-browser-proxy.ts
+index 1d8b3aef3..941e480ed 100644
+--- a/packages/app/src/desktop/browser/proxy/internal/use-host-browser-proxy.ts
++++ b/packages/app/src/desktop/browser/proxy/internal/use-host-browser-proxy.ts
+@@ -135,7 +135,7 @@ export function resolveBrowserProxyPaneState(input: {
+   if (routing.kind === "local" || effectiveRoutingMode === "local") {
+     return {
+       kind: "ready",
+-      partition: localPartition,
++      partition: localPartition + "-other",
+       isRemoteHost: routing.kind === "remote",
+       effectiveRoutingMode: "local",
+       hostLabel,

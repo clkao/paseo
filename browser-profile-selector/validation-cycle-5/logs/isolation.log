@@ -1,0 +1,33 @@
+Sun Nov 29 06:34:41 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/preflight bash -c id\;\ env\ \|\ sort\;\ ip\ route\;\ command\ -v\ xvfb-run\;\ test\ -x\ \"\$ELECTRON_OVERRIDE_DIST_PATH/electron\"\;\ ls\ \"\$PLAYWRIGHT_BROWSERS_PATH\"
+uid=1000(exedev) gid=1000(exedev) groups=1000(exedev),4(adm),20(dialout),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),107(docker)
+CI=1
+ELECTRON_DISABLE_SANDBOX=1
+ELECTRON_OVERRIDE_DIST_PATH=/home/exedev/worktrees/browser-session-scope/node_modules/electron/dist
+EXPO_NO_TELEMETRY=1
+EXPO_OFFLINE=1
+HOME=/tmp/profile-val5.lDSbRC/preflight/home
+LANG=C.UTF-8
+LOGNAME=exedev
+PASEO_HOME=/tmp/profile-val5.lDSbRC/preflight/paseo
+PASEO_NODE_INSPECT=--inspect=127.0.0.1:0
+PATH=/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/bin:/home/exedev/.local/bin:/usr/local/bin:/usr/bin:/bin
+PLAYWRIGHT_BROWSERS_PATH=/home/exedev/worktrees/browser-session-scope/.dev/browser-bin
+PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+PWD=/home/exedev/worktrees/browser-profile-selector
+SHELL=/bin/bash
+SHLVL=1
+TMPDIR=/tmp/profile-val5.lDSbRC/preflight/tmp
+USER=exedev
+XDG_CACHE_HOME=/tmp/profile-val5.lDSbRC/preflight/cache
+XDG_CONFIG_HOME=/tmp/profile-val5.lDSbRC/preflight/config
+XDG_DATA_HOME=/tmp/profile-val5.lDSbRC/preflight/data
+XDG_RUNTIME_DIR=/tmp/profile-val5.lDSbRC/preflight/runtime
+_=/usr/bin/env
+npm_config_offline=true
+npm_config_yes=false
+/home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/bin/xvfb-run
+chromium_headless_shell-1208
+exit=0
+Sun Nov 29 06:34:42 UTC 2026

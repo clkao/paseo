@@ -1,0 +1,13 @@
+diff --git a/packages/desktop/src/features/browser-profile-catalog.ts b/packages/desktop/src/features/browser-profile-catalog.ts
+index aee2ec57e..f918f8d00 100644
+--- a/packages/desktop/src/features/browser-profile-catalog.ts
++++ b/packages/desktop/src/features/browser-profile-catalog.ts
+@@ -31,7 +31,7 @@ function foldedSlug(name: string): string {
+ 
+ // Canonically equivalent spellings (é vs e + U+0301) name the same profile.
+ function nameKey(name: string): string {
+-  return name.normalize("NFC").trim().toLowerCase();
++  return name.trim().toLowerCase();
+ }
+ 
+ export type BrowserProfileCreateError = "duplicate" | "reserved" | "invalid" | "io";

@@ -1,0 +1,13 @@
+diff --git a/packages/desktop/src/features/browser-profile.ts b/packages/desktop/src/features/browser-profile.ts
+index 5938b076e..f5bf664a3 100644
+--- a/packages/desktop/src/features/browser-profile.ts
++++ b/packages/desktop/src/features/browser-profile.ts
+@@ -107,7 +107,7 @@ export function getPaseoBrowserProfileSessions<S extends BrowserProfileSession>(
+   const result = new Set([sessions.fromPartition(PASEO_BROWSER_PROFILE_PARTITION)]);
+   for (const name of directories) {
+     if (
+-      name !== "paseo-browser" &&
++      !name.includes("-profile-") && name !== "paseo-browser" &&
+       (isPaseoBrowserPartition(`persist:${name}`) || isLegacyDirectory(name))
+     )
+       result.add(sessions.fromPartition(`persist:${name}`));

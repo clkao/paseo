@@ -1,0 +1,13 @@
+diff --git a/packages/app/src/desktop/browser/store/state.ts b/packages/app/src/desktop/browser/store/state.ts
+index 3baf730f1..6b5854e97 100644
+--- a/packages/app/src/desktop/browser/store/state.ts
++++ b/packages/app/src/desktop/browser/store/state.ts
+@@ -203,7 +203,7 @@ export function applyBrowserPatch<S extends BrowserIndexState>(
+     ...existing,
+     ...patch,
+     profile:
+-      existing.profile === "pending" || existing.phase === "pristine"
++      existing.profile === "pending" || existing.phase !== "locked"
+         ? (patch.profile ?? existing.profile)
+         : existing.profile,
+     phase: existing.phase === "locked" ? "locked" : (patch.phase ?? existing.phase),

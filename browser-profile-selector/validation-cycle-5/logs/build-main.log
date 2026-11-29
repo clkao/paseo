@@ -1,0 +1,19 @@
+Sun Nov 29 06:35:28 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/build npm run build:main --workspace=@getpaseo/desktop
+
+> @getpaseo/desktop@0.18.1 build:main
+> tsc -p tsconfig.json
+
+src/daemon/ssh-proxy.ts(9,10): error TS2305: Module '"@getpaseo/server/process"' has no exported member 'stripAppImageRuntimeEnv'.
+src/features/editor-targets/runtime.ts(7,10): error TS2305: Module '"@getpaseo/server/process"' has no exported member 'stripAppImageRuntimeEnv'.
+src/login-shell-env.ts(10,10): error TS2305: Module '"@getpaseo/server/process"' has no exported member 'stripAppImageRuntimeEnv'.
+npm error Lifecycle script `build:main` failed with error:
+npm error code 2
+npm error path /home/exedev/worktrees/browser-profile-selector/packages/desktop
+npm error workspace @getpaseo/desktop@0.18.1
+npm error location /home/exedev/worktrees/browser-profile-selector/packages/desktop
+npm error command failed
+npm error command sh -c tsc -p tsconfig.json
+exit=2
+Sun Nov 29 06:35:32 UTC 2026

@@ -1,0 +1,86 @@
+{
+  "held": {
+    "checks": [
+      {
+        "url": "http://localhost:80/",
+        "result": "SOCKS5 127.0.0.1:40927"
+      },
+      {
+        "url": "http://127.0.0.1:80/",
+        "result": "SOCKS5 127.0.0.1:40927"
+      }
+    ],
+    "count": 0,
+    "local": "persist:paseo-project-d1ab5219f7629331e9fe469c4bb8fb0b-ws-a3996d8784c2227e526c819915a73a62",
+    "upstream": "persist:paseo-browser-host-f482e1ee45144362",
+    "expectedHost": "persist:paseo-browser-host-f482e1ee45144362-profile-1d20111cc8c511fd02d17b625722a194"
+  },
+  "popup": {
+    "cookie": "account=Alice",
+    "marker": "from-host-partition",
+    "ws": "WS_OK:ack:hello-tunnel",
+    "same": true,
+    "id": 3
+  },
+  "agent": {
+    "browserId": "a6cfeef9-33d3-4726-98f9-bfc50b58836b",
+    "found": true,
+    "partition": "persist:paseo-browser-host-f482e1ee45144362-profile-1d20111cc8c511fd02d17b625722a194",
+    "href": "http://localhost:34591/?agent",
+    "heading": "Proxied HTTP OK",
+    "wsResult": "WS_OK:ack:hello-tunnel",
+    "marker": "from-host-partition",
+    "cookie": "account=Alice"
+  },
+  "separate": {
+    "bytesBeforeDefault": 5344,
+    "host": {
+      "found": true,
+      "partition": "persist:paseo-browser-host-f482e1ee45144362-profile-1d20111cc8c511fd02d17b625722a194",
+      "browserId": "230b65d3-dbaa-42fb-bbe0-77067076e619",
+      "href": "http://localhost:34591/",
+      "heading": "Proxied HTTP OK",
+      "wsResult": "WS_OK:ack:hello-tunnel",
+      "marker": "from-host-partition",
+      "cookie": "account=Alice"
+    },
+    "sharedDefault": {
+      "found": true,
+      "partition": "persist:paseo-browser-host-f482e1ee45144362",
+      "browserId": "f3feb492-c037-4905-ade8-8685eb664641",
+      "href": "http://localhost:34591/",
+      "heading": "Proxied HTTP OK",
+      "wsResult": "WS_OK:ack:hello-tunnel",
+      "marker": "second",
+      "cookie": "account=Bob"
+    },
+    "bytes": {
+      "id": "conn-3",
+      "clientToServerBytes": 10200,
+      "serverToClientBytes": 9051,
+      "binaryFrames": 81
+    }
+  },
+  "afterClear": [
+    {
+      "found": true,
+      "partition": "persist:paseo-browser-host-f482e1ee45144362",
+      "browserId": "f3feb492-c037-4905-ade8-8685eb664641",
+      "href": "http://localhost:34591/",
+      "heading": "Proxied HTTP OK",
+      "wsResult": "WS_OK:ack:hello-tunnel",
+      "marker": null,
+      "cookie": ""
+    },
+    {
+      "found": true,
+      "partition": "persist:paseo-browser-host-f482e1ee45144362-profile-1d20111cc8c511fd02d17b625722a194",
+      "browserId": "230b65d3-dbaa-42fb-bbe0-77067076e619",
+      "href": "http://localhost:34591/",
+      "heading": "Proxied HTTP OK",
+      "wsResult": "WS_OK:ack:hello-tunnel",
+      "marker": null,
+      "cookie": ""
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+Sun Nov 29 07:05:48 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/desktop
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/mutants /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/features/browser-webviews/index.test.ts -t admits\ only\ complete --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/desktop[39m
+
+ [2m[90m↓[39m[22m src/features/browser-webviews/index.test.ts[2m > [22mbrowser webview attachment[2m > [22maccepts only allowed URLs on the shared profile or registered host proxy partitions
+ [2m[90m↓[39m[22m src/features/browser-webviews/index.test.ts[2m > [22mbrowser webview attachment[2m > [22mregisters a guest attached to an allowed host proxy session
+ [31m×[39m src/features/browser-webviews/index.test.ts[2m > [22mbrowser webview attachment[2m > [22madmits only complete lowercase scoped names on allowed URLs[32m 6[2mms[22m[39m
+[31m   → expected false to be true // Object.is equality[39m
+ [2m[90m↓[39m[22m src/features/browser-webviews/index.test.ts[2m > [22mbrowser webview attachment[2m > [22mbinds explicit browser identity to the renderer that hosts the guest
+ [2m[90m↓[39m[22m src/features/browser-webviews/index.test.ts[2m > [22mbrowser webview attachment[2m > [22mrejects a guest hosted by another renderer
+ [2m[90m↓[39m[22m src/features/browser-webviews/index.test.ts[2m > [22mbrowser webview attachment[2m > [22mrejects a guest whose session differs from its claimed scoped partition
+ [2m[90m↓[39m[22m src/features/browser-webviews/index.test.ts[2m > [22mbrowser webview attachment[2m > [22mconcurrent windows cannot swap browser identities
+ [2m[90m↓[39m[22m src/features/browser-webviews/index.test.ts[2m > [22mbrowser webview attachment[2m > [22munregisters the same browser only from its requesting host
+ [2m[90m↓[39m[22m src/features/browser-webviews/index.test.ts[2m > [22mbrowser webview attachment[2m > [22mremoves registration when the guest is destroyed
+ [2m[90m↓[39m[22m src/features/browser-webviews/index.test.ts[2m > [22mretiring a pristine guest for a profile change[2m > [22mcloses a never-navigated blank guest and unregisters it before it is destroyed
+ [2m[90m↓[39m[22m src/features/browser-webviews/index.test.ts[2m > [22mretiring a pristine guest for a profile change[2m > [22mkeeps in-flight, committed and revisited-blank guests
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m src/features/browser-webviews/index.test.ts[2m > [22mbrowser webview attachment[2m > [22madmits only complete lowercase scoped names on allowed URLs
+[31m[1mAssertionError[22m: expected false to be true // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- true[39m
+[31m+ false[39m
+
+[36m [2m❯[22m src/features/browser-webviews/index.test.ts:[2m131:78[22m[39m
+    [90m129|[39m       prefix [33m+[39m [32m"ab"[39m[33m.[39m[34mrepeat[39m([34m16[39m) [33m+[39m [32m"-ws-"[39m [33m+[39m [32m"ab"[39m[33m.[39m[34mrepeat[39m([34m16[39m)[33m,[39m
+    [90m130|[39m     ]) {
+    [90m131|[39m       expect(isPaseoBrowserWebviewAttach({ src: "about:blank", partiti…
+    [90m   |[39m                                                                              [31m^[39m
+    [90m132|[39m     }
+    [90m133|[39m     expect(isPaseoBrowserWebviewAttach({ src: "file:///tmp/local", par…
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m10 skipped[39m[90m (11)[39m
+[2m   Start at [22m 07:05:49
+[2m   Duration [22m 245ms[2m (transform 97ms, setup 0ms, import 124ms, tests 8ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:05:49 UTC 2026

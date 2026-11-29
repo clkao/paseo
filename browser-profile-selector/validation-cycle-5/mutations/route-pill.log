@@ -1,0 +1,59 @@
+Sun Nov 29 07:05:56 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/app
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/mutants /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/desktop/browser/proxy/internal/use-host-browser-proxy.test.ts -t switches\ the\ fixed\ profile --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/app[39m
+
+[90mstderr[2m | src/desktop/browser/proxy/internal/use-host-browser-proxy.test.ts
+[22m[39m[DraftStore] Attachment garbage collection failed Error: IndexedDB is unavailable in this runtime.
+    at ensureIndexedDb [90m(/home/exedev/worktrees/browser-profile-selector/packages/app/[39msrc/attachments/web/indexeddb-attachment-store.ts:27:11[90m)[39m
+    at [90m/home/exedev/worktrees/browser-profile-selector/packages/app/[39msrc/attachments/web/indexeddb-attachment-store.ts:34:21
+    at new Promise (<anonymous>)
+    at openAttachmentDb [90m(/home/exedev/worktrees/browser-profile-selector/packages/app/[39msrc/attachments/web/indexeddb-attachment-store.ts:33:10[90m)[39m
+    at Object.garbageCollect [90m(/home/exedev/worktrees/browser-profile-selector/packages/app/[39msrc/attachments/web/indexeddb-attachment-store.ts:202:24[90m)[39m
+    at [90m/home/exedev/worktrees/browser-profile-selector/packages/app/[39msrc/attachments/service.ts:260:17
+[90m    at processTicksAndRejections (node:internal/process/task_queues:104:5)[39m
+
+(node:308632) [DEP0151] DeprecationWarning: Package /home/exedev/worktrees/browser-profile-selector/node_modules/react-native-worklets/ has a "main" field set to "./lib/module/index", excluding the full filename and extension to the resolved file at "lib/module/index.js", imported from /home/exedev/worktrees/browser-profile-selector/node_modules/react-native-reanimated/lib/module/initializers.js.
+ Automatic extension resolution of the "main" field is deprecated for ES modules.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/use-host-browser-proxy.test.ts[2m > [22mresolveBrowserProxyPaneState[2m > [22mfails closed while connecting or offline before a host partition has been prepared
+ [31m×[39m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/use-host-browser-proxy.test.ts[2m > [22mresolveBrowserProxyPaneState[2m > [22mswitches the fixed profile between its local and verified host sessions[32m 7[2mms[22m[39m
+[31m   → expected { kind: 'ready', …(5) } to match object { kind: 'ready', …(1) }
+(4 matching properties omitted from actual)[39m
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/use-host-browser-proxy.test.ts[2m > [22mresolveBrowserProxyPaneState[2m > [22mkeeps the prepared host partition mounted across transient host disconnects and reconnects
+ [2m[90m↓[39m[22m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/use-host-browser-proxy.test.ts[2m > [22mresolveBrowserProxyPaneState[2m > [22mkeeps the prepared host partition mounted when a background poll left cached status in error as host returns online
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m src/desktop/browser/proxy/internal/use-host-browser-proxy.test.ts[2m > [22mresolveBrowserProxyPaneState[2m > [22mswitches the fixed profile between its local and verified host sessions
+[31m[1mAssertionError[22m: expected { kind: 'ready', …(5) } to match object { kind: 'ready', …(1) }
+(4 matching properties omitted from actual)[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[2m  {[22m
+[2m    "kind": "ready",[22m
+[32m-   "partition": "persist:paseo-shared-work",[39m
+[31m+   "partition": "persist:paseo-shared-work-other",[39m
+[2m  }[22m
+
+[36m [2m❯[22m src/desktop/browser/proxy/internal/use-host-browser-proxy.test.ts:[2m76:87[22m[39m
+    [90m 74|[39m       partition[33m:[39m named[33m,[39m
+    [90m 75|[39m     })[33m;[39m
+    [90m 76|[39m     expect(resolveBrowserProxyPaneState({ ...input, effectiveRoutingMo…
+    [90m   |[39m                                                                                       [31m^[39m
+    [90m 77|[39m       { kind[33m:[39m [32m"ready"[39m[33m,[39m partition[33m:[39m localPartition }[33m,[39m
+    [90m 78|[39m     )[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[33m3 skipped[39m[90m (4)[39m
+[2m   Start at [22m 07:05:56
+[2m   Duration [22m 13.85s[2m (transform 11.39s, setup 63ms, import 13.67s, tests 8ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:06:11 UTC 2026

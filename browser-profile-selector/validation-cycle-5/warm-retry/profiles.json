@@ -1,0 +1,106 @@
+{
+  "before": [
+    {
+      "id": "b0e8e312-64a9-48b8-9b43-cc59e3fdc5b0",
+      "label": "Shared › Work",
+      "account": "Alice",
+      "cookie": "account=Alice",
+      "storage": "Alice",
+      "url": "http://127.0.0.1:44489/profile-account",
+      "firstCookie": "",
+      "screenshot": "before-alice.png"
+    },
+    {
+      "id": "aa7cc131-1220-4a57-ad3c-301f30778a85",
+      "label": "Desktop browser project 1 › Customer",
+      "account": "Bob",
+      "cookie": "account=Bob",
+      "storage": "Bob",
+      "url": "http://127.0.0.1:44489/profile-account",
+      "firstCookie": "",
+      "screenshot": "before-bob.png"
+    }
+  ],
+  "after": [
+    {
+      "id": "b0e8e312-64a9-48b8-9b43-cc59e3fdc5b0",
+      "label": "Shared › Work",
+      "account": "Alice",
+      "cookie": "account=Alice",
+      "storage": "Alice",
+      "url": "http://127.0.0.1:44489/profile-account",
+      "firstCookie": "account=Alice",
+      "screenshot": "after-alice.png"
+    },
+    {
+      "id": "aa7cc131-1220-4a57-ad3c-301f30778a85",
+      "label": "Desktop browser project 1 › Customer",
+      "account": "Bob",
+      "cookie": "account=Bob",
+      "storage": "Bob",
+      "url": "http://127.0.0.1:44489/profile-account",
+      "firstCookie": "account=Bob",
+      "screenshot": "after-bob.png"
+    }
+  ],
+  "groups": [
+    {
+      "workspace": "desktop-browser-evict-one",
+      "selected": "Browser profile Desktop browser project 1 › Desktop browser workspace 2",
+      "shared": "Shared\ndefault\nWork\nCreate new shared profile…",
+      "groupLabels": [
+        "Shared",
+        "Desktop browser project 1"
+      ],
+      "project": "Desktop browser project 1\nDesktop browser workspace 2\nCustomer\nCreate new project profile…",
+      "checked": "Desktop browser workspace 2"
+    },
+    {
+      "workspace": "desktop-browser-evict-two",
+      "selected": "Browser profile Desktop browser project 3 › Desktop browser workspace 3",
+      "shared": "Shared\ndefault\nWork\nCreate new shared profile…",
+      "groupLabels": [
+        "Shared",
+        "Desktop browser project 3"
+      ],
+      "project": "Desktop browser project 3\nDesktop browser workspace 3\nCreate new project profile…",
+      "checked": "Desktop browser workspace 3"
+    }
+  ],
+  "duplicate": {
+    "error": "A profile with this name already exists in this group.",
+    "automatic": "Desktop browser project 1 › Desktop browser workspace 1"
+  },
+  "delayedRegistration": {
+    "browserId": "4840bfa3-ff84-4a2c-a8e6-c65788747e79",
+    "requestedMs": 58,
+    "returnedMs": 281,
+    "respondedMs": 296,
+    "pending": [
+      "4840bfa3-ff84-4a2c-a8e6-c65788747e79"
+    ],
+    "loaded": [
+      "4840bfa3-ff84-4a2c-a8e6-c65788747e79"
+    ]
+  },
+  "defaults": {
+    "parked": "474030c8-c800-40b1-82f0-1ecf186993f2",
+    "supplied": "3ee2d882-9cb0-40b3-b2e1-82afc66d5834",
+    "link": "fe3e9a75-af58-4ea0-8dfc-9e5bdb457377",
+    "firstRequest": "account=Workspace",
+    "plugin": {
+      "id": "91ed5f09-d395-44ec-9817-3c3d7e50f7bc",
+      "label": "Desktop browser project 1 › Desktop browser workspace 1",
+      "firstRequest": "account=Workspace"
+    },
+    "exampleRequests": []
+  },
+  "processes": [
+    292516,
+    295099
+  ],
+  "restored": {
+    "revisited": "b319bd6b-a837-4734-9503-6a5d4122f244",
+    "untouched": "8aba37d6-365c-43d2-8946-58fc8775e26a"
+  }
+}

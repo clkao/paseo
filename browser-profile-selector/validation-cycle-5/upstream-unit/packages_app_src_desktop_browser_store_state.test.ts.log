@@ -1,0 +1,65 @@
+Sun Nov 29 07:07:15 UTC 2026
+cwd=/home/exedev/worktrees/browser-profile-selector/packages/app
+command= /home/exedev/acl-result/browser-profile-selector/validation-cycle-5/tools/isolated /tmp/profile-val5.lDSbRC/upstream-unit /usr/bin/xvfb-run -a ../../node_modules/.bin/vitest run src/desktop/browser/store/state.validator-upstream.test.ts --bail=1 --reporter=verbose
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.7 [39m[90m/home/exedev/worktrees/browser-profile-selector/packages/app[39m
+
+ [32m✓[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mnormalizeBrowserUrl[2m > [22mnormalizes local development hosts to http by default[32m 2[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mnormalizeBrowserUrl[2m > [22mnormalizes public hosts to https by default[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mnormalizeBrowserUrl[2m > [22mkeeps explicit protocols unchanged[32m 0[2mms[22m[39m
+ [32m✓[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mnormalizeBrowserUrl[2m > [22mfalls back to a default URL when input is blank[32m 0[2mms[22m[39m
+ [31m×[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mcreateBrowserRecord[2m > [22mnormalizes the initial URL and starts with idle state[32m 7[2mms[22m[39m
+[31m   → expected { browserId: 'b1', …(11) } to deeply equal { browserId: 'b1', …(9) }[39m
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mapplyBrowserPatch[2m > [22mupdates the browser's canonical viewport
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mapplyBrowserPatch[2m > [22mnormalizes URL updates
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mapplyBrowserPatch[2m > [22mreturns the same state reference when nothing changes
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mapplyBrowserPatch[2m > [22mreturns the same state when the browser id is unknown
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mapplyBrowserPatch[2m > [22mreturns the same state when the browser id is blank
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mremoveBrowserFromIndex[2m > [22mremoves the named browser
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mremoveBrowserFromIndex[2m > [22mreturns the same state when the browser id is unknown
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mremoveBrowserFromIndex[2m > [22mreturns the same state when the browser id is blank
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22msanitizeBrowsersForPersist[2m > [22mclears transient fields on every record
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22msanitizeBrowsersForPersist[2m > [22mpreserves viewport state
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mnormalizeBrowserIndexState[2m > [22mdefaults legacy persisted records to Responsive
+ [90m·[39m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mnormalizeBrowserIndexState[2m > [22msupports optional routingMode and defaults to host for remote workspaces and local for local workspaces
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m src/desktop/browser/store/state.validator-upstream.test.ts[2m > [22mcreateBrowserRecord[2m > [22mnormalizes the initial URL and starts with idle state
+[31m[1mAssertionError[22m: expected { browserId: 'b1', …(11) } to deeply equal { browserId: 'b1', …(9) }[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[33m@@ -4,10 +4,12 @@[39m
+[2m    "canGoForward": false,[22m
+[2m    "createdAt": 1000,[22m
+[2m    "faviconUrl": null,[22m
+[2m    "isLoading": false,[22m
+[2m    "lastError": null,[22m
+[31m+   "phase": "in-flight",[39m
+[31m+   "profile": "pending",[39m
+[2m    "title": "",[22m
+[2m    "url": "http://localhost:8081",[22m
+[2m    "viewport": {[22m
+[2m      "mode": "responsive",[22m
+[2m    },[22m
+
+[36m [2m❯[22m src/desktop/browser/store/state.validator-upstream.test.ts:[2m54:20[22m[39m
+    [90m 52|[39m     })[33m;[39m
+    [90m 53|[39m
+    [90m 54|[39m     [34mexpect[39m(record)[33m.[39m[34mtoEqual[39m({
+    [90m   |[39m                    [31m^[39m
+    [90m 55|[39m       browserId[33m:[39m [32m"b1"[39m[33m,[39m
+    [90m 56|[39m       url[33m:[39m [32m"http://localhost:8081"[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[2m | [22m[1m[32m4 passed[39m[22m[90m (17)[39m
+[2m   Start at [22m 07:07:16
+[2m   Duration [22m 257ms[2m (transform 79ms, setup 55ms, import 78ms, tests 11ms, environment 0ms)[22m
+
+exit=1
+Sun Nov 29 07:07:16 UTC 2026

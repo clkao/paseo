@@ -1,0 +1,6 @@
+#!/bin/bash
+if [[ $1 == expo && $2 == start ]]; then
+  export NODE_OPTIONS=--max-old-space-size=4096
+  echo "[validator] Metro NODE_OPTIONS=$NODE_OPTIONS" >&2
+fi
+exec /home/exedev/.local/bin/npx "$@"
